@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bagsy | Coming soon</title>
+<meta name="description" content="Bagsy. Little things that make your bag yours. Coming soon.">
+<meta name="theme-color" content="#4A3A2F">
+<meta property="og:title" content="Bagsy | Coming soon">
+<meta property="og:description" content="Little things that make your bag yours. Coming soon.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234A3A2F'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-size='44' font-weight='700' text-anchor='middle' fill='%23C9A27E'%3Eb%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --bg:#4A3A2F; --accent:#C9A27E; --cream:#EFE6DA; --cream-soft:#D8CBBB; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    min-height: 100vh; min-height: 100dvh;
+    display: flex; flex-direction: column; align-items: center;
+    background: var(--bg); color: var(--cream);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    overflow-x: hidden; position: relative;
+  }
+  body::before {
+    content: ""; position: absolute; left: 50%; top: 42%;
+    width: min(90vw, 640px); height: min(90vw, 640px);
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(87,69,54,.9) 0%, rgba(87,69,54,0) 68%);
+    pointer-events: none;
+  }
+  main {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 2rem 1.5rem; width: 100%; position: relative;
+  }
+  .charm { width: clamp(28px, 6vw, 40px); height: auto; margin-bottom: 1.25rem; }
+  .brand {
+    font-weight: 500; text-transform: uppercase; letter-spacing: .42em; padding-left: .42em;
+    color: var(--accent); font-size: 15px; line-height: 1; margin-bottom: 1.75rem;
+  }
+  h1.soon {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    font-weight: 400; color: var(--cream); letter-spacing: -.02em; line-height: 1.02;
+    font-size: clamp(2.75rem, 14vw, 8rem); max-width: 100%; overflow-wrap: anywhere;
+  }
+  .rule { width: 48px; height: 1px; background: var(--accent); opacity: .8; margin: 2rem 0 1.5rem; }
+  .tag { color: var(--cream-soft); font-size: .9375rem; line-height: 1.5; max-width: 32ch; text-wrap: balance; letter-spacing: .02em; }
+  footer { position: relative; padding: 1.5rem 1.5rem 2rem; text-align: center; font-size: .9375rem; }
+  footer a { color: var(--cream); text-decoration: underline; text-decoration-color: rgba(201,162,126,.7); text-underline-offset: 4px; overflow-wrap: anywhere; }
+  footer a:hover, footer a:focus-visible { color: var(--accent); }
+  footer a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <svg class="charm" viewBox="0 0 40 56" fill="none" stroke="#C9A27E" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+    <circle cx="20" cy="9" r="6"/>
+    <path d="M20 15v8"/>
+    <rect x="8" y="23" width="24" height="26" rx="6" fill="#C9A27E" fill-opacity=".18"/>
+    <path d="M14 33h12"/>
+  </svg>
+  <p class="brand">Bagsy</p>
+  <h1 class="soon">Coming soon</h1>
+  <div class="rule" aria-hidden="true"></div>
+  <p class="tag">Little things that make your bag yours.</p>
+</main>
+<footer><a href="mailto:bagsybyox@gmail.com">bagsybyox@gmail.com</a></footer>
+</body>
+</html>
