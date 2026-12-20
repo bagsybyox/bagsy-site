@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bagsy | Badge pins for your bag</title>
-<meta name="description" content="Bagsy. Little things that make your bag yours. Badge pins for totes, backpacks, and laptop sleeves.">
+<title>Bagsy | Bag pins and charms under ₹199</title>
+<meta name="description" content="Bagsy. Little things that make your bag yours. Bag pins and charms under 199 rupees, picked in Delhi and tested by us.">
 <meta name="theme-color" content="#FFFFFF">
-<meta property="og:title" content="Bagsy | Badge pins for your bag">
+<meta property="og:title" content="Bagsy | Bag pins and charms under ₹199">
 <meta property="og:description" content="Little things that make your bag yours.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234A3A2F'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-size='44' font-weight='700' text-anchor='middle' fill='%23C9A27E'%3Eb%3C/text%3E%3C/svg%3E">
@@ -119,7 +119,7 @@
   .strap-pins li { transform: rotate(var(--r)); animation: pin-in .5s cubic-bezier(.2, .9, .3, 1.25) both; animation-delay: var(--d); }
   .strap-pins a { display: block; border-radius: 50%; }
   .strap-pins .pin { --s: calc(var(--px) * var(--k) * 1px); transition: transform .25s ease; }
-  .strap-pins a:hover .pin { transform: translateY(-4px) rotate(-6deg); }
+  .strap-pins a:hover > .pin, .strap-pins a:hover > .pin-pair { transform: translateY(-4px) rotate(-6deg); }
   @keyframes pin-in { from { opacity: 0; transform: translateY(-18px) rotate(var(--r)) scale(.9); } }
 
   /* Pin placeholder */
@@ -151,7 +151,7 @@
   .card-link { display: block; border-radius: 10px; }
   .card-media { --edge: rgba(74, 58, 47, .26); display: grid; place-items: center; aspect-ratio: 1; background: var(--white); border-radius: 10px; }
   .card-media .pin { --s: 64%; transition: transform .25s ease; }
-  .card-link:hover .card-media .pin { transform: rotate(-8deg); }
+  .card-link:hover .card-media > .pin, .card-link:hover .card-media > .pin-pair { transform: rotate(-8deg); }
   .card-name { display: block; margin-top: 8px; padding-inline: 4px; font-family: var(--serif); font-size: 1.0625rem; line-height: 1.3; }
   .card-link:hover .card-name { text-decoration: underline; text-decoration-color: var(--caramel); text-underline-offset: 4px; }
   .card-type { padding-inline: 4px; color: var(--ink-soft); font-size: .8125rem; margin-top: 2px; }
@@ -196,6 +196,110 @@
   .more { margin-top: clamp(48px, 8vw, 80px); }
   .more .section-title { margin-bottom: 20px; }
 
+  /* Order sheet */
+  .sheet {
+    margin: auto auto 0; width: 100%; max-width: 100%; max-height: 92vh; max-height: 92dvh;
+    border: 0; padding: 0; border-radius: 20px 20px 0 0;
+    background: var(--white); color: var(--ink); overflow: hidden;
+  }
+  .sheet[open] { display: flex; animation: sheet-up .3s cubic-bezier(.2, .8, .2, 1); }
+  .sheet::backdrop { background: rgba(28, 21, 16, .45); }
+  .sheet[open]::backdrop { animation: fade-in .26s ease-out; }
+  @keyframes sheet-up { from { transform: translateY(100%); } }
+  .sheet-inner { display: flex; flex-direction: column; width: 100%; max-height: inherit; }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--line); }
+  .sheet-product { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .sheet-product .pin { --s: 42px; --edge: rgba(74, 58, 47, .26); }
+  .sheet-product .pin::before { inset: 18%; }
+  .sheet-product strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.0625rem; line-height: 1.25; }
+  .sheet-product span { display: block; color: var(--ink-soft); font-size: .8125rem; }
+  .sheet-head .icon-btn { margin-inline: 0 -10px; }
+  .sheet-body { flex: 1; overflow-y: auto; padding: 18px 20px 8px; overscroll-behavior: contain; }
+  .progress { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .progress span { height: 4px; border-radius: 2px; background: var(--line); transition: background-color .2s ease; }
+  .progress span.is-on { background: var(--bark); }
+  .step-count { margin-top: 10px; color: var(--ink-soft); font-size: .8125rem; }
+  .sheet-title { font-family: var(--serif); font-weight: 400; font-size: 1.5rem; line-height: 1.2; margin: 2px 0 18px; }
+  .field { margin-bottom: 16px; }
+  .field label, .field .label { display: block; margin-bottom: 6px; font-size: .9375rem; font-weight: 600; }
+  .field .optional { font-weight: 400; color: var(--ink-soft); }
+  .hint { margin: -2px 0 6px; color: var(--ink-soft); font-size: .8125rem; }
+  .field input, .field textarea {
+    display: block; width: 100%; min-height: 48px; padding: 12px 14px;
+    border: 1px solid #CBBBA9; border-radius: 12px; background: var(--white); color: var(--ink);
+    font: inherit; font-size: 16px; line-height: 1.4;
+  }
+  .field textarea { min-height: 84px; resize: vertical; }
+  .field input:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--bark); outline-offset: 0; border-color: var(--bark); border-radius: 12px; }
+  .field [aria-invalid="true"] { border-color: #B3261E; }
+  .error { margin-top: 6px; color: #B3261E; font-size: .8125rem; }
+  .error:empty { display: none; }
+  .row-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+  .stepper { display: inline-flex; align-items: center; border: 1px solid #CBBBA9; border-radius: 999px; }
+  .stepper button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; font-size: 1.25rem; line-height: 1; }
+  .stepper button:hover { background: #F5EFE8; }
+  .stepper output { min-width: 32px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .draft-intro { color: var(--ink-soft); font-size: .9375rem; margin-bottom: 14px; }
+  .draft { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .draft-meta div { display: flex; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: .875rem; }
+  .draft-meta dt { flex: none; width: 56px; color: var(--ink-soft); }
+  .draft-meta dd { min-width: 0; overflow-wrap: anywhere; }
+  .draft-body { margin: 0; padding: 14px; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--sans); font-size: .875rem; line-height: 1.55; color: var(--ink); }
+  .send { display: grid; gap: 10px; margin-top: 16px; }
+  .send-note { margin-top: 12px; color: var(--ink-soft); font-size: .8125rem; }
+  .status { min-height: 1.2em; margin-top: 4px; color: var(--ink); font-size: .875rem; text-align: center; }
+  .status:empty { display: none; }
+  .sheet-foot { display: flex; gap: 10px; padding: 12px 20px; padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); }
+  .btn-main, .btn-line, .btn-text { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 20px; border-radius: 999px; font-size: 1rem; font-weight: 600; text-align: center; transition: background-color .15s ease, border-color .15s ease; }
+  .btn-main { flex: 1; background: var(--bark); color: var(--cream); }
+  .btn-main:hover { background: var(--bark-deep); }
+  .btn-line { border: 1px solid #CBBBA9; color: var(--ink); }
+  .btn-line:hover { border-color: var(--bark); }
+  .btn-text { min-height: 44px; color: var(--ink); text-decoration: underline; text-decoration-color: var(--caramel); text-underline-offset: 4px; }
+  .btn-main svg, .btn-line svg { width: 18px; height: 18px; flex: none; }
+
+  /* Charms and pairs */
+  .pin.is-charm { border-radius: 30%; }
+  .pin.is-charm::before { border-radius: 22%; }
+  .pin-pair { position: relative; display: block; flex: none; width: var(--s, 66%); aspect-ratio: 1; transition: transform .25s ease; }
+  .pin-pair > .pin { --s: 64%; position: absolute; }
+  .pin-pair > .pin:first-child { left: 0; top: 2%; transform: rotate(-8deg); }
+  .pin-pair > .pin:last-child { right: 0; bottom: 2%; transform: rotate(7deg); }
+  .strap-pins .pin-pair { --s: calc(var(--px) * var(--k) * 1.2px); }
+  .detail-media .pin-pair { --s: 74%; }
+  .sheet-product .pin-pair { --s: 48px; }
+  .sheet-product .pin-pair > .pin { --s: 66%; }
+
+  /* Promise and card */
+  .section-intro { color: var(--ink-soft); margin-top: 6px; max-width: 52ch; }
+  .promise { padding-block: clamp(28px, 5vw, 48px) 0; scroll-margin-top: calc(var(--header-h) + 8px); }
+  .promises { display: grid; gap: 12px; margin-top: 20px; }
+  .promises li { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; padding: 18px; border: 1px solid var(--line); border-radius: 16px; }
+  .promises svg { grid-row: span 2; width: 34px; height: 34px; color: var(--price); }
+  .promises h3 { font-family: var(--serif); font-weight: 400; font-size: 1.1875rem; line-height: 1.3; }
+  .promises p { color: var(--ink-soft); font-size: .9375rem; }
+  .collection-quote { font-family: var(--serif); font-size: 1.0625rem; color: var(--price); margin-top: 2px; }
+  .bcard { display: grid; gap: 28px; align-items: center; padding-block: clamp(40px, 7vw, 72px); border-top: 1px solid var(--line); }
+  .bcard-copy p { color: var(--ink-soft); margin-top: 10px; max-width: 48ch; }
+  .bcard-art { position: relative; aspect-ratio: 20 / 19; max-width: 380px; width: 100%; margin-inline: auto; }
+  .bc { position: absolute; width: 58%; aspect-ratio: 5 / 7; padding: 16px; border-radius: 14px; background: var(--bark); color: var(--cream); display: flex; flex-direction: column; gap: 8px; font-size: .8125rem; line-height: 1.35; }
+  .bc-front { left: 0; top: 6px; transform: rotate(-5deg); }
+  .bc-back { right: 0; top: 18px; transform: rotate(4deg); background: var(--bark-deep); }
+  .bc-logo { font-family: var(--serif); font-size: 1.125rem; color: var(--caramel); }
+  .bc-pin { --s: 46px; margin: 4px auto 8px; }
+  .bc-line { display: block; padding-bottom: 4px; border-bottom: 1px dashed rgba(239, 230, 218, .45); color: var(--oat); }
+  .bc-back strong { font-weight: 600; }
+  .bc-back small { margin-top: auto; color: var(--oat); font-size: .75rem; }
+  .how { border-top: 1px solid var(--line); margin-top: clamp(40px, 7vw, 72px); }
+  @media (min-width: 640px) {
+    .promises { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .promises li { grid-template-columns: 1fr; }
+    .promises svg { grid-row: auto; margin-bottom: 8px; }
+  }
+  @media (min-width: 860px) {
+    .bcard { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; }
+  }
+
   /* Footer */
   .site-footer { background: var(--bark-deep); color: var(--cream); }
   .site-footer :focus-visible { outline-color: var(--caramel); }
@@ -222,6 +326,10 @@
     .step::before { grid-row: auto; margin-bottom: 8px; }
     .foot { grid-template-columns: 1.4fr 1fr 1fr; }
   }
+  @media (min-width: 640px) {
+    .sheet { margin: auto; width: calc(100% - 48px); max-width: 480px; max-height: min(760px, 90vh); border-radius: 20px; }
+    .sheet[open] { animation: fade-in .2s ease-out; }
+  }
   @media (min-width: 720px) {
     .strap { --k: 1; }
   }
@@ -239,7 +347,7 @@
 </style>
 </head>
 <body>
-<p class="notice">Badge pins are here. Order any pin by email.</p>
+<p class="notice">Pins and charms under &#8377;199. Free swap if it breaks in 30 days.</p>
 
 <header class="site-header">
   <div class="wrap bar">
@@ -275,43 +383,168 @@
     </div>
     <nav aria-label="Shop">
       <div class="menu-group">
-        <a class="menu-link" href="#/shop">All pins <small id="menu-all-count"></small></a>
+        <a class="menu-link" href="#/shop">Shop all <small id="menu-all-count"></small></a>
         <ul id="menu-collections"></ul>
       </div>
       <div class="menu-group">
+        <a class="menu-plain" href="#/promise">Our promise</a>
         <a class="menu-plain" href="#/how-to-order">How to order</a>
         <a class="menu-plain" href="mailto:bagsybyox@gmail.com">Email us</a>
         <p class="menu-mail">bagsybyox@gmail.com</p>
       </div>
     </nav>
-    <p class="menu-note">A student brand from our BYOB term project at Altera.</p>
+    <p class="menu-note">A BYOB term project at Altera Institute.</p>
   </div>
+</dialog>
+
+<dialog class="sheet" id="order" aria-labelledby="order-title">
+  <form class="sheet-inner" id="order-form" novalidate>
+    <div class="sheet-head">
+      <div class="sheet-product" id="order-product"></div>
+      <button class="icon-btn" id="order-close" type="button" aria-label="Close order form">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body" id="order-body">
+      <div class="progress" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p class="step-count" id="order-count"></p>
+      <h2 class="sheet-title" id="order-title" tabindex="-1"></h2>
+
+      <section data-step="1">
+        <div class="field">
+          <label for="f-name">Full name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" aria-describedby="e-name">
+          <p class="error" id="e-name"></p>
+        </div>
+        <div class="field">
+          <span class="label" id="qty-label">How many</span>
+          <div class="stepper" role="group" aria-labelledby="qty-label">
+            <button type="button" data-qty="-1" aria-label="One fewer">&minus;</button>
+            <output id="f-qty" aria-live="polite">1</output>
+            <button type="button" data-qty="1" aria-label="One more">+</button>
+          </div>
+        </div>
+      </section>
+
+      <section data-step="2" hidden>
+        <div class="field">
+          <label for="f-address">House, street, and area</label>
+          <textarea id="f-address" name="address" autocomplete="street-address" rows="3" aria-describedby="e-address"></textarea>
+          <p class="error" id="e-address"></p>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="f-city">City</label>
+            <input id="f-city" name="city" type="text" autocomplete="address-level2" aria-describedby="e-city">
+            <p class="error" id="e-city"></p>
+          </div>
+          <div class="field">
+            <label for="f-pin">PIN code</label>
+            <input id="f-pin" name="pin" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="7" aria-describedby="e-pin">
+            <p class="error" id="e-pin"></p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-phone">Phone <span class="optional">(optional)</span></label>
+          <p class="hint" id="h-phone">So the courier can reach you.</p>
+          <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="h-phone e-phone">
+          <p class="error" id="e-phone"></p>
+        </div>
+      </section>
+
+      <section data-step="3" hidden>
+        <p class="draft-intro">Check it over, then send it with Gmail below. We'll reply to confirm the price and delivery.</p>
+        <div class="draft">
+          <dl class="draft-meta">
+            <div><dt>To</dt><dd>bagsybyox@gmail.com</dd></div>
+            <div><dt>Subject</dt><dd id="d-subject"></dd></div>
+          </dl>
+          <pre class="draft-body" id="d-body"></pre>
+        </div>
+        <div class="send">
+          <a class="btn-line" id="send-app" href="#">Use another email app</a>
+          <button class="btn-text" id="send-copy" type="button">Copy email</button>
+          <p class="status" id="send-status" role="status"></p>
+        </div>
+        <p class="send-note">Gmail or your email app opens with everything filled in. Press Send there to place your order. No Gmail? Use another email app, or copy the email and send it to bagsybyox@gmail.com.</p>
+      </section>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn-line" id="order-back" type="button">Back</button>
+      <button class="btn-main" id="order-next" type="submit">Next</button>
+      <a class="btn-main" id="send-gmail" href="#" target="_blank" rel="noopener" hidden>Send with Gmail</a>
+    </div>
+  </form>
 </dialog>
 
 <main id="home-view">
   <section class="hero wrap">
     <h1 class="hero-title">Little things that make your bag yours.</h1>
-    <p class="hero-sub">Badge pins for totes, backpacks, and laptop sleeves. Pick one you like, tap Buy now, and we'll sort out the rest over email.</p>
-    <a class="hero-cta" href="#/shop">Shop pins</a>
+    <p class="hero-sub">Bag pins and charms under &#8377;199, picked in Delhi and tested by us. Each one comes on a Bagsy card with a reason to wear it.</p>
+    <a class="hero-cta" href="#/shop">Shop all</a>
   </section>
 
   <div class="strap">
     <div class="strap-band" aria-hidden="true"></div>
-    <ul class="strap-pins" id="strap-pins" aria-label="Featured pins"></ul>
+    <ul class="strap-pins" id="strap-pins" aria-label="Featured pieces"></ul>
   </div>
+
+  <section class="promise wrap" id="promise" aria-labelledby="promise-title">
+    <h2 class="section-title" id="promise-title">Our promise</h2>
+    <p class="section-intro">Nobody wants to decorate their bag. Everybody wants their bag decorated. So every piece comes with a reason to wear it.</p>
+    <ul class="promises">
+      <li>
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 4H27v9.5L14.5 26 6 17.5 17.5 4Z"/><circle cx="22" cy="9" r="1.6"/></svg>
+        <h3>Never more than &#8377;199</h3>
+        <p>Every piece costs &#8377;79 to &#8377;199. A little above the flea market, well below the big brands.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="m11 16.5 3.5 3.5L21.5 13"/></svg>
+        <h3>Made to last</h3>
+        <p>We open and close every clasp 50 times and rub-test the colour. If it breaks within 30 days, we swap it for free.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="12" width="22" height="15" rx="2"/><path d="M4 12h24M16 12v15M16 12c-2-5-8-6-8-2.5S13 12 16 12Zm0 0c2-5 8-6 8-2.5S19 12 16 12Z"/></svg>
+        <h3>Comes with a reason</h3>
+        <p>Every piece is a fandom nod, a gift, or a tool, so it never looks like you tried too hard.</p>
+      </li>
+    </ul>
+  </section>
 
   <div class="shop wrap" id="shop">
     <div id="collections"></div>
-    <noscript><p class="noscript">To browse pins, turn on JavaScript. To order, email <a href="mailto:bagsybyox@gmail.com">bagsybyox@gmail.com</a>.</p></noscript>
+    <noscript><p class="noscript">To browse, turn on JavaScript. To order, email <a href="mailto:bagsybyox@gmail.com">bagsybyox@gmail.com</a>.</p></noscript>
   </div>
+
+  <section class="bcard wrap" aria-labelledby="bcard-title">
+    <div class="bcard-copy">
+      <h2 class="section-title" id="bcard-title">Every piece comes on a Bagsy card</h2>
+      <p>The front has a From and To tag, so anything you buy can turn into a gift. The back says what we'd tell you at the stall: the clasp and colour are tested, and if it breaks within 30 days, we swap it.</p>
+      <p>Halves come on a card that snaps in two. Keep one half and give the other away.</p>
+    </div>
+    <div class="bcard-art" aria-hidden="true">
+      <div class="bc bc-front">
+        <span class="bc-logo">Bagsy</span>
+        <span class="pin bc-pin" style="--face:#E3C48F"></span>
+        <span class="bc-line">From</span>
+        <span class="bc-line">To</span>
+      </div>
+      <div class="bc bc-back">
+        <strong>Clasp tested.</strong>
+        <strong>Colour tested.</strong>
+        <span>Breaks in 30 days? Free swap.</span>
+        <small>Picked and tested by Bagsy</small>
+      </div>
+    </div>
+  </section>
 
   <section class="how wrap" id="how" aria-labelledby="how-title">
     <h2 class="section-title" id="how-title">How to order</h2>
     <p class="how-intro">There's no checkout yet. Orders go through email, and we reply to each one ourselves.</p>
     <ol class="steps">
-      <li class="step"><h3>Pick a pin</h3><p>Tap any pin to see its size, finish, and back.</p></li>
-      <li class="step"><h3>Tap Buy now</h3><p>Your email app opens with the order filled in. Add your name, phone, and address.</p></li>
-      <li class="step"><h3>We confirm</h3><p>We reply with the price and delivery details before anything ships.</p></li>
+      <li class="step"><h3>Pick a piece</h3><p>Tap any piece to see what it comes with and how we test it.</p></li>
+      <li class="step"><h3>Add your details</h3><p>Tap Buy now and enter your name, then your address. We write the order email for you.</p></li>
+      <li class="step"><h3>Send it</h3><p>Send the email from Gmail or your email app. We reply to confirm your order and delivery before anything ships.</p></li>
     </ol>
   </section>
 </main>
@@ -332,11 +565,12 @@
       <h2>Contact</h2>
       <a class="foot-mail" href="mailto:bagsybyox@gmail.com">bagsybyox@gmail.com</a>
     </div>
-    <p class="foot-note">A student brand from our BYOB term project at Altera.</p>
+    <p class="foot-note">Bagsy is our BYOB term project at Altera Institute (PGP'27), by Aditya Nagarajan, Aaditya Kaushik, and Harshal Acharya.</p>
   </div>
 </footer>
 
 <script src="products.js"></script>
+<script src="order.js"></script>
 <script>
 (function () {
   var EMAIL = "bagsybyox@gmail.com";
@@ -365,7 +599,7 @@
     return String(text).toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   }
   function plural(n) {
-    return n + (n === 1 ? " pin" : " pins");
+    return n + (n === 1 ? " piece" : " pieces");
   }
   function hasPrice(p) {
     return typeof p.price === "number" && isFinite(p.price);
@@ -382,23 +616,9 @@
   function collectionHref(name) {
     return "#/shop/" + slug(name);
   }
-  function mailtoHref(p) {
-    var what = p.name + " " + (p.type || "").toLowerCase() + (p.size ? " (" + p.size + ")" : "");
-    var subject = "Order: " + p.name + (p.type ? " " + p.type.toLowerCase() : "");
-    var body =
-      "Hi Bagsy,\n\n" +
-      "I'd like to buy the " + what + ".\n\n" +
-      "How many:\n" +
-      "Name:\n" +
-      "Phone:\n" +
-      "Delivery address:\n\n" +
-      "Thanks!";
-    return "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-  }
-
   /* Collections in page order: the list in products.js first, then any extra names found on products. */
   function collections() {
-    var list = collectionInfo.map(function (c) { return { name: c.name, blurb: c.blurb || "" }; });
+    var list = collectionInfo.map(function (c) { return { name: c.name, quote: c.quote || "", blurb: c.blurb || "" }; });
     products.forEach(function (p) {
       if (p.collection && !list.some(function (c) { return c.name === p.collection; })) {
         list.push({ name: p.collection, blurb: "" });
@@ -412,10 +632,18 @@
       .filter(function (c) { return c.items.length; });
   }
 
+  /* Placeholder art until there are photos: a round pin, a rounded charm, or two pieces for a pair. */
   function pinHTML(p, note, alt) {
+    if (p.shape === "pair" && !p.image) {
+      return '<span class="pin-pair">' +
+        '<span class="pin" style="--face:' + esc(p.face || "#D8CBBB") + '"></span>' +
+        '<span class="pin" style="--face:' + esc(p.face2 || p.face || "#D8CBBB") + '"></span>' +
+        "</span>";
+    }
     var img = p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(alt || "") + '" loading="lazy">' : "";
     var noteHTML = !p.image && note ? '<span class="pin-note">' + esc(note) + "</span>" : "";
-    return '<span class="pin' + (p.image ? " has-img" : "") + '" style="--face:' + esc(p.face || "#D8CBBB") + '">' + img + noteHTML + "</span>";
+    var cls = "pin" + (p.shape === "charm" ? " is-charm" : "") + (p.image ? " has-img" : "");
+    return '<span class="' + cls + '" style="--face:' + esc(p.face || "#D8CBBB") + '">' + img + noteHTML + "</span>";
   }
 
   function cardHTML(p) {
@@ -428,7 +656,7 @@
         '<p class="card-type">' + esc(typeLine(p)) + "</p>" +
         '<div class="card-row">' +
           '<span class="card-price">' + priceText(p) + "</span>" +
-          '<a class="card-buy" href="' + mailtoHref(p) + '" aria-label="Buy ' + esc(p.name) + ' by email">Buy</a>' +
+          '<button class="card-buy" type="button" data-buy="' + esc(p.id) + '" aria-label="Buy ' + esc(p.name) + '">Buy</button>' +
         "</div>" +
       "</li>"
     );
@@ -450,7 +678,7 @@
     var box = document.getElementById("collections");
     var list = collections();
     if (!list.length) {
-      box.innerHTML = '<p class="empty">New pins are on the way. Email <a href="mailto:' + EMAIL + '">' + EMAIL + "</a> to hear when they land.</p>";
+      box.innerHTML = '<p class="empty">New pieces are on the way. Email <a href="mailto:' + EMAIL + '">' + EMAIL + "</a> to hear when they land.</p>";
       return;
     }
     box.innerHTML = list.map(function (c) {
@@ -460,6 +688,7 @@
           '<div class="collection-head">' +
             "<div>" +
               '<h2 class="section-title" id="' + id + '-title">' + esc(c.name) + "</h2>" +
+              (c.quote ? '<p class="collection-quote">\u201C' + esc(c.quote) + "\u201D</p>" : "") +
               (c.blurb ? '<p class="collection-blurb">' + esc(c.blurb) + "</p>" : "") +
             "</div>" +
             '<p class="count">' + plural(c.items.length) + "</p>" +
@@ -488,7 +717,13 @@
   }
 
   function renderDetail(p) {
-    var specs = [["Collection", p.collection], ["Size", p.size], ["Finish", p.finish], ["Back", p.back]]
+    var specs = [
+      ["Line", p.collection],
+      ["Comes as", p.comesAs],
+      ["Clasp", "Opened and closed 50 times before we stock it"],
+      ["Colour", "Rub-tested so it stays on"],
+      ["If it breaks", "Free swap within 30 days"]
+    ]
       .filter(function (row) { return row[1]; })
       .map(function (row) { return "<div><dt>" + esc(row[0]) + "</dt><dd>" + esc(row[1]) + "</dd></div>"; })
       .join("");
@@ -496,7 +731,7 @@
     detail.innerHTML =
       '<div class="wrap">' +
         '<nav class="crumbs" aria-label="Breadcrumb">' +
-          '<a href="#/shop">All pins</a>' + ICON_CHEVRON +
+          '<a href="#/shop">Shop all</a>' + ICON_CHEVRON +
           (p.collection ? '<a href="' + collectionHref(p.collection) + '">' + esc(p.collection) + "</a>" + ICON_CHEVRON : "") +
           '<span aria-current="page">' + esc(p.name) + "</span>" +
         "</nav>" +
@@ -505,15 +740,15 @@
           '<div class="detail-info">' +
             '<h1 class="detail-title" id="detail-title" tabindex="-1">' + esc(p.name) + "</h1>" +
             '<p class="detail-type">' + esc(typeLine(p)) + "</p>" +
-            '<p class="detail-price' + (hasPrice(p) ? "" : " is-soon") + '">' + (hasPrice(p) ? priceText(p) : "Price coming soon") + "</p>" +
+            '<p class="detail-price' + (hasPrice(p) ? "" : " is-soon") + '">' + (hasPrice(p) ? priceText(p) + (p.shape === "pair" ? " for the pair" : "") : "Price coming soon") + "</p>" +
             (p.blurb ? '<p class="detail-blurb">' + esc(p.blurb) + "</p>" : "") +
-            '<a class="btn-buy" href="' + mailtoHref(p) + '">' + ICON_MAIL + "Buy now</a>" +
-            '<p class="buy-note">Opens an email to ' + EMAIL + ". We'll reply to confirm the price and delivery.</p>" +
+            '<button class="btn-buy" type="button" data-buy="' + esc(p.id) + '">' + ICON_MAIL + "Buy now</button>" +
+            '<p class="buy-note">Add your name and address, and we write the order email for you to send to ' + EMAIL + ".</p>" +
             (specs ? '<dl class="specs">' + specs + "</dl>" : "") +
           "</div>" +
         "</article>" +
         (more.length
-          ? '<section class="more" aria-labelledby="more-title"><h2 class="section-title" id="more-title">More pins</h2><ul class="grid">' + more.map(cardHTML).join("") + "</ul></section>"
+          ? '<section class="more" aria-labelledby="more-title"><h2 class="section-title" id="more-title">More from Bagsy</h2><ul class="grid">' + more.map(cardHTML).join("") + "</ul></section>"
           : "") +
       "</div>";
   }
@@ -526,7 +761,7 @@
 
   /* Links:
      #/                home
-     #/shop            home, scrolled to the pins
+     #/shop            home, scrolled to the shop
      #/shop/<name>     home, scrolled to one collection
      #/how-to-order    home, scrolled to the steps
      #/<product id>    product page */
@@ -536,6 +771,7 @@
     if (path === "shop") return { view: "home", target: "shop" };
     if (path.indexOf("shop/") === 0) return { view: "home", target: "c-" + path.slice(5) };
     if (path === "how-to-order") return { view: "home", target: "how" };
+    if (path === "promise") return { view: "home", target: "promise" };
     var id = decodeURIComponent(path);
     var p = products.filter(function (x) { return x.id === id; })[0];
     return p ? { view: "product", product: p } : { view: "home" };
@@ -612,6 +848,172 @@
       event.preventDefault();
       route();
     }
+  });
+
+  /* Order sheet: name, then address, then a drafted email to send */
+  var O = window.BagsyOrder;
+  var sheet = document.getElementById("order");
+  var form = document.getElementById("order-form");
+  var orderBody = document.getElementById("order-body");
+  var nextBtn = document.getElementById("order-next");
+  var backBtn = document.getElementById("order-back");
+  var sendStatus = document.getElementById("send-status");
+  var STEP_FIELDS = { 1: ["name"], 2: ["address", "city", "pin", "phone"] };
+  var ALL_FIELDS = ["name", "address", "city", "pin", "phone"];
+  var TITLES = { 1: "What's your name?", 2: "Where should we send it?", 3: "Your order email is ready" };
+  var NEXT_LABELS = { 1: "Next: address", 2: "Write my order email" };
+  var STORE = "bagsy-order-details";
+  var order = { product: null, qty: 1, step: 1, email: null, touched: {} };
+
+  function details() {
+    var d = {};
+    ALL_FIELDS.forEach(function (f) { d[f] = form.elements[f].value; });
+    return d;
+  }
+  function saveDetails() {
+    try { sessionStorage.setItem(STORE, JSON.stringify(details())); } catch (e) {}
+  }
+  function loadDetails() {
+    var saved = {};
+    try { saved = JSON.parse(sessionStorage.getItem(STORE) || "{}") || {}; } catch (e) {}
+    ALL_FIELDS.forEach(function (f) { form.elements[f].value = typeof saved[f] === "string" ? saved[f] : ""; });
+  }
+  function showError(field, message) {
+    var input = form.elements[field];
+    document.getElementById("e-" + field).textContent = message || "";
+    if (message) input.setAttribute("aria-invalid", "true");
+    else input.removeAttribute("aria-invalid");
+  }
+  function check(fields) {
+    var errors = O.validate(details(), fields);
+    fields.forEach(function (f) { showError(f, errors[f]); });
+    return fields.filter(function (f) { return errors[f]; });
+  }
+
+  function renderOrderProduct() {
+    var p = order.product;
+    document.getElementById("order-product").innerHTML =
+      pinHTML(p) +
+      "<div><strong>" + esc(p.name) + "</strong><span>" + esc(typeLine(p)) + ", " + (hasPrice(p) ? priceText(p) : "price soon") + "</span></div>";
+    document.getElementById("f-qty").textContent = order.qty;
+  }
+
+  function goTo(step, focus) {
+    order.step = step;
+    form.querySelectorAll("[data-step]").forEach(function (section) {
+      section.hidden = Number(section.getAttribute("data-step")) !== step;
+    });
+    sheet.querySelectorAll(".progress span").forEach(function (bar, i) {
+      bar.classList.toggle("is-on", i < step);
+    });
+    document.getElementById("order-count").textContent = "Step " + step + " of 3";
+    document.getElementById("order-title").textContent = TITLES[step];
+    nextBtn.hidden = step === 3;
+    document.getElementById("send-gmail").hidden = step !== 3;
+    nextBtn.textContent = NEXT_LABELS[step] || "";
+    backBtn.textContent = step === 3 ? "Edit details" : "Back";
+    backBtn.hidden = step === 1;
+    sendStatus.textContent = "";
+    if (step === 3) {
+      order.email = O.buildOrderEmail({ product: order.product, qty: order.qty, details: details() });
+      document.getElementById("d-subject").textContent = order.email.subject;
+      document.getElementById("d-body").textContent = order.email.body;
+      document.getElementById("send-gmail").href = O.gmailUrl(order.email);
+      document.getElementById("send-app").href = O.mailtoUrl(order.email);
+    }
+    orderBody.scrollTop = 0;
+    if (focus === false) return;
+    if (step === 1) form.elements.name.focus();
+    else if (step === 2) form.elements.address.focus();
+    else document.getElementById("order-title").focus();
+  }
+
+  function openOrder(p) {
+    order.product = p;
+    order.qty = 1;
+    order.touched = {};
+    loadDetails();
+    ALL_FIELDS.forEach(function (f) { showError(f, ""); });
+    renderOrderProduct();
+    goTo(1, false);
+    if (typeof sheet.showModal === "function") sheet.showModal();
+    else sheet.setAttribute("open", "");
+    form.elements.name.focus();
+  }
+  function closeOrder() {
+    if (typeof sheet.close === "function") sheet.close();
+    else sheet.removeAttribute("open");
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (order.step >= 3) return;
+    var bad = check(STEP_FIELDS[order.step]);
+    if (bad.length) {
+      form.elements[bad[0]].focus();
+      return;
+    }
+    saveDetails();
+    goTo(order.step + 1);
+  });
+  backBtn.addEventListener("click", function () {
+    if (order.step > 1) goTo(order.step - 1);
+  });
+  document.getElementById("order-close").addEventListener("click", closeOrder);
+  sheet.addEventListener("click", function (event) {
+    if (event.target !== sheet) return;
+    var r = sheet.getBoundingClientRect();
+    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) closeOrder();
+  });
+
+  /* Check a field when you leave it, and clear its message as soon as it is fixed. */
+  form.addEventListener("input", function (event) {
+    var f = event.target.name;
+    if (!f || ALL_FIELDS.indexOf(f) === -1) return;
+    order.touched[f] = true;
+    if (event.target.getAttribute("aria-invalid") === "true") check([f]);
+  });
+  form.addEventListener("focusout", function (event) {
+    var f = event.target.name;
+    if (f && order.touched[f]) check([f]);
+  });
+
+  sheet.addEventListener("click", function (event) {
+    var button = event.target.closest("[data-qty]");
+    if (!button) return;
+    order.qty = O.clampQty(order.qty + Number(button.getAttribute("data-qty")));
+    document.getElementById("f-qty").textContent = order.qty;
+  });
+
+  document.getElementById("send-gmail").addEventListener("click", function () {
+    sendStatus.textContent = "Gmail opened in a new tab. Press Send there to place your order.";
+  });
+  document.getElementById("send-app").addEventListener("click", function () {
+    sendStatus.textContent = "Your email app should open now. If it doesn't, use Send with Gmail or Copy email.";
+  });
+  document.getElementById("send-copy").addEventListener("click", function () {
+    var e = order.email;
+    var text = "To: " + e.to + "\nSubject: " + e.subject + "\n\n" + e.body;
+    function copied() { sendStatus.textContent = "Copied. Paste it into a new email to " + e.to + "."; }
+    function fallback() {
+      var range = document.createRange();
+      range.selectNodeContents(document.getElementById("d-body"));
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      sendStatus.textContent = "Select and copy the email above, then send it to " + e.to + ".";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(copied, fallback);
+    else fallback();
+  });
+
+  /* Every Buy and Buy now button opens the order sheet for its pin. */
+  document.addEventListener("click", function (event) {
+    var button = event.target.closest("[data-buy]");
+    if (!button) return;
+    var id = button.getAttribute("data-buy");
+    var p = products.filter(function (x) { return x.id === id; })[0];
+    if (p) openOrder(p);
   });
 
   renderStrap();
