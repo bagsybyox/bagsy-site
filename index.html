@@ -3,66 +3,623 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bagsy | Coming soon</title>
-<meta name="description" content="Bagsy. Little things that make your bag yours. Coming soon.">
-<meta name="theme-color" content="#4A3A2F">
-<meta property="og:title" content="Bagsy | Coming soon">
-<meta property="og:description" content="Little things that make your bag yours. Coming soon.">
+<title>Bagsy | Badge pins for your bag</title>
+<meta name="description" content="Bagsy. Little things that make your bag yours. Badge pins for totes, backpacks, and laptop sleeves.">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:title" content="Bagsy | Badge pins for your bag">
+<meta property="og:description" content="Little things that make your bag yours.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234A3A2F'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-size='44' font-weight='700' text-anchor='middle' fill='%23C9A27E'%3Eb%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&display=swap">
 <style>
-  :root { --bg:#4A3A2F; --accent:#C9A27E; --cream:#EFE6DA; --cream-soft:#D8CBBB; }
+  :root {
+    --bark: #4A3A2F;
+    --bark-deep: #3E3128;
+    --saddle: #574536;
+    --strap: #5E4A3B;
+    --cream: #EFE6DA;
+    --oat: #D8CBBB;
+    --caramel: #C9A27E;
+    --white: #FFFFFF;
+    --ink: #3E3128;
+    --ink-soft: #75604F;
+    --price: #8B5E3C;
+    --edge: #2F241D;
+    --line: #EADFD2;
+    --serif: "Young Serif", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --wrap: 1120px;
+    --gutter: clamp(16px, 4.5vw, 40px);
+    --header-h: 60px;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
     min-height: 100vh; min-height: 100dvh;
-    display: flex; flex-direction: column; align-items: center;
-    background: var(--bg); color: var(--cream);
-    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    overflow-x: hidden; position: relative;
+    display: flex; flex-direction: column;
+    background: var(--white); color: var(--ink);
+    font-family: var(--sans); font-size: 16px; line-height: 1.6;
+    overflow-x: hidden;
   }
-  body::before {
-    content: ""; position: absolute; left: 50%; top: 42%;
-    width: min(90vw, 640px); height: min(90vw, 640px);
-    transform: translate(-50%, -50%);
-    background: radial-gradient(circle, rgba(87,69,54,.9) 0%, rgba(87,69,54,0) 68%);
-    pointer-events: none;
+  body:has(dialog[open]) { overflow: hidden; }
+  main { flex: 1; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  ul, ol { list-style: none; }
+  :focus-visible { outline: 2px solid var(--bark); outline-offset: 3px; border-radius: 6px; }
+  [tabindex="-1"]:focus { outline: none; }
+
+  .wrap { width: 100%; max-width: calc(var(--wrap) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+
+  /* Announcement strip */
+  .notice { background: var(--bark); color: var(--cream); font-size: .8125rem; line-height: 1.4; text-align: center; padding: 8px var(--gutter); }
+  .notice a { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Header */
+  .site-header { position: sticky; top: 0; z-index: 10; background: var(--white); border-bottom: 1px solid var(--line); }
+  .bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: var(--header-h); }
+  .bar-start { display: flex; align-items: center; gap: 4px; }
+  .bar-end { display: flex; justify-content: flex-end; }
+  .icon-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; margin-inline: -10px; border-radius: 12px; color: var(--ink); }
+  .icon-btn:hover { color: var(--price); }
+  .menu .icon-btn { color: var(--cream); }
+  .menu .icon-btn:hover { color: var(--caramel); }
+  .icon-btn svg { width: 24px; height: 24px; }
+  .wordmark { display: inline-flex; align-items: center; gap: 8px; color: var(--bark); font-family: var(--serif); font-size: 1.375rem; line-height: 1; padding-block: 8px; }
+  .wordmark svg { width: 14px; height: auto; }
+  .menu .wordmark, .site-footer .wordmark { color: var(--caramel); }
+  .bar-links { display: none; gap: 24px; margin-left: 28px; font-size: .9375rem; }
+  .bar-links a { padding-block: 8px; color: var(--oat); }
+  .bar-links a:hover { color: var(--cream); }
+
+  /* Menu drawer */
+  .menu {
+    position: fixed; inset: 0 auto 0 0; margin: 0;
+    width: min(86vw, 360px); height: 100%; max-height: none; max-width: none;
+    border: 0; padding: 0;
+    background: var(--bark-deep); color: var(--cream);
+    overflow-y: auto;
   }
-  main {
-    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    text-align: center; padding: 2rem 1.5rem; width: 100%; position: relative;
+  .menu::backdrop { background: rgba(28, 21, 16, .45); }
+  .menu :focus-visible { outline-color: var(--caramel); }
+  .menu[open] { animation: drawer-in .26s cubic-bezier(.2, .8, .2, 1); }
+  .menu[open]::backdrop { animation: fade-in .26s ease-out; }
+  @keyframes drawer-in { from { transform: translateX(-100%); } }
+  @keyframes fade-in { from { opacity: 0; } }
+  .menu-inner { display: flex; flex-direction: column; min-height: 100%; padding: 8px 24px 28px; }
+  .menu-top { display: flex; align-items: center; justify-content: space-between; min-height: var(--header-h); margin-bottom: 12px; }
+  .menu-top .icon-btn { margin-inline: 0 -10px; }
+  .menu-group + .menu-group { margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(201, 162, 126, .2); }
+  .menu-heading { color: var(--oat); font-size: .875rem; margin-bottom: 4px; }
+  .menu-link { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-height: 48px; padding-block: 10px; font-family: var(--serif); font-size: 1.375rem; line-height: 1.2; }
+  .menu-link:hover { color: var(--caramel); }
+  .menu-link small { font-family: var(--sans); font-size: .875rem; color: var(--oat); }
+  .menu-plain { display: flex; align-items: center; min-height: 44px; font-size: 1rem; }
+  .menu-plain:hover { color: var(--caramel); }
+  .menu-note { margin-top: auto; padding-top: 28px; color: var(--oat); font-size: .8125rem; }
+  .menu-mail { color: var(--oat); font-size: .875rem; overflow-wrap: anywhere; }
+
+  /* Hero */
+  .hero { padding-block: clamp(36px, 7vw, 80px) 0; }
+  .hero-title { font-family: var(--serif); font-weight: 400; font-size: clamp(2.25rem, 7vw, 4.5rem); line-height: 1.04; letter-spacing: -.015em; max-width: 13ch; text-wrap: balance; }
+  .hero-sub { margin-top: 18px; max-width: 42ch; color: var(--ink-soft); font-size: 1.0625rem; }
+  .hero-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 24px; padding: 0 28px; border-radius: 999px; background: var(--bark); color: var(--cream); font-weight: 600; transition: background-color .15s ease; }
+  .hero-cta:hover { background: var(--bark-deep); }
+
+  /* The strap */
+  .strap { --k: .74; position: relative; height: calc(200px * var(--k)); margin-top: clamp(20px, 4vw, 40px); overflow: hidden; }
+  .strap-band { position: absolute; left: -4%; right: -4%; top: 50%; height: 52%; transform: translateY(-50%) rotate(-1.6deg); background: var(--strap); box-shadow: inset 0 10px 0 -8px rgba(0, 0, 0, .12), inset 0 -10px 0 -8px rgba(0, 0, 0, .12); }
+  .strap-band::before, .strap-band::after { content: ""; position: absolute; left: 0; right: 0; border-top: 1.5px dashed rgba(201, 162, 126, .5); }
+  .strap-band::before { top: 9px; }
+  .strap-band::after { bottom: 9px; }
+  .strap-pins { position: relative; height: 100%; display: flex; align-items: center; justify-content: center; gap: clamp(14px, 3.4vw, 44px); padding-inline: var(--gutter); }
+  .strap-pins li { transform: rotate(var(--r)); animation: pin-in .5s cubic-bezier(.2, .9, .3, 1.25) both; animation-delay: var(--d); }
+  .strap-pins a { display: block; border-radius: 50%; }
+  .strap-pins .pin { --s: calc(var(--px) * var(--k) * 1px); transition: transform .25s ease; }
+  .strap-pins a:hover .pin { transform: translateY(-4px) rotate(-6deg); }
+  @keyframes pin-in { from { opacity: 0; transform: translateY(-18px) rotate(var(--r)) scale(.9); } }
+
+  /* Pin placeholder */
+  .pin {
+    position: relative; display: block; flex: none;
+    width: var(--s, 62%); aspect-ratio: 1; border-radius: 50%;
+    background: var(--face, var(--oat));
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .22), inset 0 -8px 16px rgba(62, 49, 40, .2), 0 5px 0 -1px var(--edge);
   }
-  .charm { width: clamp(28px, 6vw, 40px); height: auto; margin-bottom: 1.25rem; }
-  .brand {
-    font-weight: 500; text-transform: uppercase; letter-spacing: .42em; padding-left: .42em;
-    color: var(--accent); font-size: 15px; line-height: 1; margin-bottom: 1.75rem;
+  .pin::before { content: ""; position: absolute; inset: 14%; border-radius: 50%; border: 1.5px dashed rgba(62, 49, 40, .3); }
+  .pin::after { content: ""; position: absolute; left: 15%; top: 9%; width: 40%; height: 26%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 255, 255, .42), rgba(255, 255, 255, 0)); transform: rotate(-24deg); pointer-events: none; }
+  .pin img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+  .pin.has-img::before { display: none; }
+  .pin-note { position: absolute; inset: 0; display: grid; place-items: center; padding: 22%; text-align: center; color: var(--ink); font-size: .875rem; line-height: 1.35; }
+
+  /* Collections */
+  .shop { padding-block: clamp(36px, 6vw, 64px) 0; }
+  .collection { padding-block: clamp(28px, 5vw, 48px); scroll-margin-top: calc(var(--header-h) + 8px); }
+  .collection + .collection { border-top: 1px solid var(--line); }
+  .collection-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+  .section-title { font-family: var(--serif); font-weight: 400; font-size: clamp(1.625rem, 3.2vw, 2rem); line-height: 1.15; }
+  .collection-blurb { color: var(--ink-soft); font-size: .9375rem; margin-top: 4px; }
+  .count { color: var(--ink-soft); font-size: .875rem; white-space: nowrap; padding-bottom: 4px; }
+
+  /* White product cards */
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .card { display: flex; flex-direction: column; min-width: 0; background: var(--white); color: var(--ink); border: 1px solid var(--line); border-radius: 16px; padding: 8px 8px 12px; transition: border-color .15s ease; }
+  .card:hover { border-color: var(--caramel); }
+  .card-link { display: block; border-radius: 10px; }
+  .card-media { --edge: rgba(74, 58, 47, .26); display: grid; place-items: center; aspect-ratio: 1; background: var(--white); border-radius: 10px; }
+  .card-media .pin { --s: 64%; transition: transform .25s ease; }
+  .card-link:hover .card-media .pin { transform: rotate(-8deg); }
+  .card-name { display: block; margin-top: 8px; padding-inline: 4px; font-family: var(--serif); font-size: 1.0625rem; line-height: 1.3; }
+  .card-link:hover .card-name { text-decoration: underline; text-decoration-color: var(--caramel); text-underline-offset: 4px; }
+  .card-type { padding-inline: 4px; color: var(--ink-soft); font-size: .8125rem; margin-top: 2px; }
+  .card-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding: 10px 4px 0; }
+  .card-price { color: var(--price); font-size: .9375rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .card-buy { display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border-radius: 999px; background: var(--bark); color: var(--cream); font-size: .8125rem; font-weight: 600; transition: background-color .15s ease; }
+  .card-buy:hover { background: var(--bark-deep); }
+
+  /* How to order */
+  .how { padding-block: clamp(40px, 7vw, 72px) clamp(56px, 9vw, 96px); scroll-margin-top: calc(var(--header-h) + 8px); }
+  .how-intro { color: var(--ink-soft); margin-top: 6px; max-width: 48ch; }
+  .steps { display: grid; gap: 12px; margin-top: 24px; counter-reset: step; }
+  .step { counter-increment: step; display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; padding: 18px; border: 1px solid var(--line); border-radius: 16px; }
+  .step::before { content: counter(step); grid-row: span 2; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--caramel); color: var(--bark-deep); font-weight: 600; font-size: .9375rem; }
+  .step h3 { font-family: var(--serif); font-weight: 400; font-size: 1.1875rem; line-height: 1.3; padding-top: 4px; }
+  .step p { color: var(--ink-soft); font-size: .9375rem; }
+
+  .empty { grid-column: 1 / -1; color: var(--ink-soft); max-width: 44ch; }
+  .empty a, .noscript a { color: var(--ink); text-decoration: underline; text-decoration-color: rgba(201, 162, 126, .7); text-underline-offset: 4px; }
+  .noscript { color: var(--ink-soft); margin-top: 16px; }
+
+  /* Product page */
+  .product-page { padding-block: 16px clamp(56px, 9vw, 96px); }
+  .crumbs { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; min-height: 44px; color: var(--ink-soft); font-size: .875rem; }
+  .crumbs a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .crumbs svg { width: 14px; height: 14px; opacity: .7; }
+  .detail { display: grid; gap: 24px; margin-top: 8px; }
+  .detail-media { --edge: rgba(74, 58, 47, .26); display: grid; place-items: center; aspect-ratio: 1; background: var(--white); border: 1px solid var(--line); border-radius: 24px; }
+  .detail-media .pin { --s: 64%; }
+  .detail-title { font-family: var(--serif); font-weight: 400; font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.05; letter-spacing: -.01em; }
+  .detail-type { color: var(--ink-soft); margin-top: 6px; }
+  .detail-price { margin-top: 16px; color: var(--price); font-size: 1.625rem; font-variant-numeric: tabular-nums; }
+  .detail-price.is-soon { font-size: 1.25rem; }
+  .detail-blurb { margin-top: 14px; max-width: 46ch; font-size: 1.0625rem; }
+  .btn-buy { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 52px; margin-top: 24px; padding: 0 32px; border-radius: 999px; background: var(--bark); color: var(--cream); font-size: 1.0625rem; font-weight: 600; transition: background-color .15s ease; }
+  .btn-buy:hover { background: var(--bark-deep); }
+  .btn-buy svg { width: 18px; height: 18px; }
+  .buy-note { margin-top: 10px; color: var(--ink-soft); font-size: .875rem; overflow-wrap: anywhere; }
+  .specs { margin-top: 28px; border-top: 1px solid var(--line); }
+  .specs div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: .9375rem; }
+  .specs dt { color: var(--ink-soft); }
+  .more { margin-top: clamp(48px, 8vw, 80px); }
+  .more .section-title { margin-bottom: 20px; }
+
+  /* Footer */
+  .site-footer { background: var(--bark-deep); color: var(--cream); }
+  .site-footer :focus-visible { outline-color: var(--caramel); }
+  .foot { display: grid; gap: 24px; padding-block: 36px 32px; font-size: .9375rem; }
+  .foot-brand .wordmark { padding-block: 0; }
+  .foot-brand p { color: var(--oat); margin-top: 10px; max-width: 32ch; }
+  .foot h2 { font-family: var(--sans); font-size: .875rem; font-weight: 600; color: var(--oat); margin-bottom: 6px; }
+  .foot li a, .foot-mail { display: inline-flex; align-items: center; min-height: 36px; }
+  .foot li a:hover, .foot-mail:hover { color: var(--caramel); }
+  .foot-mail { text-decoration: underline; text-decoration-color: rgba(201, 162, 126, .7); text-underline-offset: 4px; overflow-wrap: anywhere; }
+  .foot-note { grid-column: 1 / -1; padding-top: 20px; border-top: 1px solid rgba(201, 162, 126, .16); color: var(--oat); font-size: .8125rem; }
+
+  .view-enter { animation: view-in .28s ease-out; }
+  @keyframes view-in { from { opacity: 0; transform: translateY(6px); } }
+
+  @media (max-width: 559px) {
+    .strap-pins li:nth-child(n+5) { display: none; }
   }
-  h1.soon {
-    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-    font-weight: 400; color: var(--cream); letter-spacing: -.02em; line-height: 1.02;
-    font-size: clamp(2.75rem, 14vw, 8rem); max-width: 100%; overflow-wrap: anywhere;
+  @media (min-width: 640px) {
+    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .btn-buy { width: auto; }
+    .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .step { grid-template-columns: 1fr; }
+    .step::before { grid-row: auto; margin-bottom: 8px; }
+    .foot { grid-template-columns: 1.4fr 1fr 1fr; }
   }
-  .rule { width: 48px; height: 1px; background: var(--accent); opacity: .8; margin: 2rem 0 1.5rem; }
-  .tag { color: var(--cream-soft); font-size: .9375rem; line-height: 1.5; max-width: 32ch; text-wrap: balance; letter-spacing: .02em; }
-  footer { position: relative; padding: 1.5rem 1.5rem 2rem; text-align: center; font-size: .9375rem; }
-  footer a { color: var(--cream); text-decoration: underline; text-decoration-color: rgba(201,162,126,.7); text-underline-offset: 4px; overflow-wrap: anywhere; }
-  footer a:hover, footer a:focus-visible { color: var(--accent); }
-  footer a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+  @media (min-width: 720px) {
+    .strap { --k: 1; }
+  }
+  @media (min-width: 860px) {
+    .detail { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: start; margin-top: 16px; }
+    .detail-info { padding-top: 24px; }
+  }
+  @media (min-width: 960px) {
+    .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+    .card { padding: 10px 10px 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <svg class="charm" viewBox="0 0 40 56" fill="none" stroke="#C9A27E" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
-    <circle cx="20" cy="9" r="6"/>
-    <path d="M20 15v8"/>
-    <rect x="8" y="23" width="24" height="26" rx="6" fill="#C9A27E" fill-opacity=".18"/>
-    <path d="M14 33h12"/>
-  </svg>
-  <p class="brand">Bagsy</p>
-  <h1 class="soon">Coming soon</h1>
-  <div class="rule" aria-hidden="true"></div>
-  <p class="tag">Little things that make your bag yours.</p>
+<p class="notice">Badge pins are here. Order any pin by email.</p>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <div class="bar-start">
+      <button class="icon-btn" id="menu-open" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+    <a class="wordmark" href="#/" aria-label="Bagsy home">
+      <svg viewBox="0 0 40 56" fill="none" stroke="#C9A27E" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+        <circle cx="20" cy="9" r="6"/>
+        <path d="M20 15v8"/>
+        <rect x="8" y="23" width="24" height="26" rx="6" fill="#C9A27E" fill-opacity=".18"/>
+        <path d="M14 33h12"/>
+      </svg>
+      Bagsy
+    </a>
+    <div class="bar-end">
+      <a class="icon-btn" href="mailto:bagsybyox@gmail.com" aria-label="Email Bagsy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m3.8 6.8 8.2 6.2 8.2-6.2"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<dialog class="menu" id="menu" aria-label="Menu">
+  <div class="menu-inner">
+    <div class="menu-top">
+      <span class="wordmark" aria-hidden="true">Bagsy</span>
+      <button class="icon-btn" id="menu-close" type="button" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <nav aria-label="Shop">
+      <div class="menu-group">
+        <a class="menu-link" href="#/shop">All pins <small id="menu-all-count"></small></a>
+        <ul id="menu-collections"></ul>
+      </div>
+      <div class="menu-group">
+        <a class="menu-plain" href="#/how-to-order">How to order</a>
+        <a class="menu-plain" href="mailto:bagsybyox@gmail.com">Email us</a>
+        <p class="menu-mail">bagsybyox@gmail.com</p>
+      </div>
+    </nav>
+    <p class="menu-note">A student brand from our BYOB term project at Altera.</p>
+  </div>
+</dialog>
+
+<main id="home-view">
+  <section class="hero wrap">
+    <h1 class="hero-title">Little things that make your bag yours.</h1>
+    <p class="hero-sub">Badge pins for totes, backpacks, and laptop sleeves. Pick one you like, tap Buy now, and we'll sort out the rest over email.</p>
+    <a class="hero-cta" href="#/shop">Shop pins</a>
+  </section>
+
+  <div class="strap">
+    <div class="strap-band" aria-hidden="true"></div>
+    <ul class="strap-pins" id="strap-pins" aria-label="Featured pins"></ul>
+  </div>
+
+  <div class="shop wrap" id="shop">
+    <div id="collections"></div>
+    <noscript><p class="noscript">To browse pins, turn on JavaScript. To order, email <a href="mailto:bagsybyox@gmail.com">bagsybyox@gmail.com</a>.</p></noscript>
+  </div>
+
+  <section class="how wrap" id="how" aria-labelledby="how-title">
+    <h2 class="section-title" id="how-title">How to order</h2>
+    <p class="how-intro">There's no checkout yet. Orders go through email, and we reply to each one ourselves.</p>
+    <ol class="steps">
+      <li class="step"><h3>Pick a pin</h3><p>Tap any pin to see its size, finish, and back.</p></li>
+      <li class="step"><h3>Tap Buy now</h3><p>Your email app opens with the order filled in. Add your name, phone, and address.</p></li>
+      <li class="step"><h3>We confirm</h3><p>We reply with the price and delivery details before anything ships.</p></li>
+    </ol>
+  </section>
 </main>
-<footer><a href="mailto:bagsybyox@gmail.com">bagsybyox@gmail.com</a></footer>
+
+<main id="product-view" class="product-page" hidden></main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div class="foot-brand">
+      <a class="wordmark" href="#/">Bagsy</a>
+      <p>Little things that make your bag yours.</p>
+    </div>
+    <div>
+      <h2>Shop</h2>
+      <ul id="foot-collections"></ul>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <a class="foot-mail" href="mailto:bagsybyox@gmail.com">bagsybyox@gmail.com</a>
+    </div>
+    <p class="foot-note">A student brand from our BYOB term project at Altera.</p>
+  </div>
+</footer>
+
+<script src="products.js"></script>
+<script>
+(function () {
+  var EMAIL = "bagsybyox@gmail.com";
+  var HOME_TITLE = document.title;
+  var products = Array.isArray(window.BAGSY_PRODUCTS) ? window.BAGSY_PRODUCTS : [];
+  var collectionInfo = Array.isArray(window.BAGSY_COLLECTIONS) ? window.BAGSY_COLLECTIONS : [];
+
+  var home = document.getElementById("home-view");
+  var detail = document.getElementById("product-view");
+  var menu = document.getElementById("menu");
+  var menuOpen = document.getElementById("menu-open");
+
+  var homeScroll = 0;
+  var lastId = null;
+  var firstRoute = true;
+
+  var ICON_CHEVRON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg>';
+  var ICON_MAIL = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="m3 5.5 7 5.5 7-5.5"/></svg>';
+
+  function esc(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function slug(text) {
+    return String(text).toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  }
+  function plural(n) {
+    return n + (n === 1 ? " pin" : " pins");
+  }
+  function hasPrice(p) {
+    return typeof p.price === "number" && isFinite(p.price);
+  }
+  function priceText(p) {
+    return hasPrice(p) ? "\u20B9" + p.price.toLocaleString("en-IN") : "Price soon";
+  }
+  function typeLine(p) {
+    return [p.size, (p.type || "").toLowerCase()].filter(Boolean).join(" ");
+  }
+  function productHref(p) {
+    return "#/" + encodeURIComponent(p.id);
+  }
+  function collectionHref(name) {
+    return "#/shop/" + slug(name);
+  }
+  function mailtoHref(p) {
+    var what = p.name + " " + (p.type || "").toLowerCase() + (p.size ? " (" + p.size + ")" : "");
+    var subject = "Order: " + p.name + (p.type ? " " + p.type.toLowerCase() : "");
+    var body =
+      "Hi Bagsy,\n\n" +
+      "I'd like to buy the " + what + ".\n\n" +
+      "How many:\n" +
+      "Name:\n" +
+      "Phone:\n" +
+      "Delivery address:\n\n" +
+      "Thanks!";
+    return "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  }
+
+  /* Collections in page order: the list in products.js first, then any extra names found on products. */
+  function collections() {
+    var list = collectionInfo.map(function (c) { return { name: c.name, blurb: c.blurb || "" }; });
+    products.forEach(function (p) {
+      if (p.collection && !list.some(function (c) { return c.name === p.collection; })) {
+        list.push({ name: p.collection, blurb: "" });
+      }
+    });
+    return list
+      .map(function (c) {
+        c.items = products.filter(function (p) { return p.collection === c.name; });
+        return c;
+      })
+      .filter(function (c) { return c.items.length; });
+  }
+
+  function pinHTML(p, note, alt) {
+    var img = p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(alt || "") + '" loading="lazy">' : "";
+    var noteHTML = !p.image && note ? '<span class="pin-note">' + esc(note) + "</span>" : "";
+    return '<span class="pin' + (p.image ? " has-img" : "") + '" style="--face:' + esc(p.face || "#D8CBBB") + '">' + img + noteHTML + "</span>";
+  }
+
+  function cardHTML(p) {
+    return (
+      '<li class="card">' +
+        '<a class="card-link" href="' + productHref(p) + '" data-id="' + esc(p.id) + '">' +
+          '<span class="card-media">' + pinHTML(p) + "</span>" +
+          '<span class="card-name">' + esc(p.name) + "</span>" +
+        "</a>" +
+        '<p class="card-type">' + esc(typeLine(p)) + "</p>" +
+        '<div class="card-row">' +
+          '<span class="card-price">' + priceText(p) + "</span>" +
+          '<a class="card-buy" href="' + mailtoHref(p) + '" aria-label="Buy ' + esc(p.name) + ' by email">Buy</a>' +
+        "</div>" +
+      "</li>"
+    );
+  }
+
+  function renderStrap() {
+    var tilt = [-8, 5, -3, 9, -6, 4];
+    var size = [78, 96, 70, 90, 74, 86];
+    document.getElementById("strap-pins").innerHTML = products.slice(0, 6).map(function (p, i) {
+      return (
+        '<li style="--r:' + tilt[i] + "deg;--px:" + size[i] + ";--d:" + (120 + i * 70) + 'ms">' +
+          '<a href="' + productHref(p) + '" data-id="' + esc(p.id) + '" aria-label="View ' + esc(p.name) + '">' + pinHTML(p) + "</a>" +
+        "</li>"
+      );
+    }).join("");
+  }
+
+  function renderCollections() {
+    var box = document.getElementById("collections");
+    var list = collections();
+    if (!list.length) {
+      box.innerHTML = '<p class="empty">New pins are on the way. Email <a href="mailto:' + EMAIL + '">' + EMAIL + "</a> to hear when they land.</p>";
+      return;
+    }
+    box.innerHTML = list.map(function (c) {
+      var id = "c-" + slug(c.name);
+      return (
+        '<section class="collection" id="' + id + '" aria-labelledby="' + id + '-title">' +
+          '<div class="collection-head">' +
+            "<div>" +
+              '<h2 class="section-title" id="' + id + '-title">' + esc(c.name) + "</h2>" +
+              (c.blurb ? '<p class="collection-blurb">' + esc(c.blurb) + "</p>" : "") +
+            "</div>" +
+            '<p class="count">' + plural(c.items.length) + "</p>" +
+          "</div>" +
+          '<ul class="grid">' + c.items.map(cardHTML).join("") + "</ul>" +
+        "</section>"
+      );
+    }).join("");
+  }
+
+  function renderNav() {
+    var list = collections();
+    document.getElementById("menu-all-count").textContent = plural(products.length);
+    document.getElementById("menu-collections").innerHTML = list.map(function (c) {
+      return '<li><a class="menu-link" href="' + collectionHref(c.name) + '">' + esc(c.name) + " <small>" + plural(c.items.length) + "</small></a></li>";
+    }).join("");
+    document.getElementById("foot-collections").innerHTML = list.map(function (c) {
+      return '<li><a href="' + collectionHref(c.name) + '">' + esc(c.name) + "</a></li>";
+    }).join("");
+  }
+
+  function moreLike(p) {
+    var same = products.filter(function (x) { return x.id !== p.id && x.collection === p.collection; });
+    var rest = products.filter(function (x) { return x.id !== p.id && x.collection !== p.collection; });
+    return same.concat(rest).slice(0, 4);
+  }
+
+  function renderDetail(p) {
+    var specs = [["Collection", p.collection], ["Size", p.size], ["Finish", p.finish], ["Back", p.back]]
+      .filter(function (row) { return row[1]; })
+      .map(function (row) { return "<div><dt>" + esc(row[0]) + "</dt><dd>" + esc(row[1]) + "</dd></div>"; })
+      .join("");
+    var more = moreLike(p);
+    detail.innerHTML =
+      '<div class="wrap">' +
+        '<nav class="crumbs" aria-label="Breadcrumb">' +
+          '<a href="#/shop">All pins</a>' + ICON_CHEVRON +
+          (p.collection ? '<a href="' + collectionHref(p.collection) + '">' + esc(p.collection) + "</a>" + ICON_CHEVRON : "") +
+          '<span aria-current="page">' + esc(p.name) + "</span>" +
+        "</nav>" +
+        '<article class="detail">' +
+          '<div class="detail-media">' + pinHTML(p, "Photo coming soon", p.name) + "</div>" +
+          '<div class="detail-info">' +
+            '<h1 class="detail-title" id="detail-title" tabindex="-1">' + esc(p.name) + "</h1>" +
+            '<p class="detail-type">' + esc(typeLine(p)) + "</p>" +
+            '<p class="detail-price' + (hasPrice(p) ? "" : " is-soon") + '">' + (hasPrice(p) ? priceText(p) : "Price coming soon") + "</p>" +
+            (p.blurb ? '<p class="detail-blurb">' + esc(p.blurb) + "</p>" : "") +
+            '<a class="btn-buy" href="' + mailtoHref(p) + '">' + ICON_MAIL + "Buy now</a>" +
+            '<p class="buy-note">Opens an email to ' + EMAIL + ". We'll reply to confirm the price and delivery.</p>" +
+            (specs ? '<dl class="specs">' + specs + "</dl>" : "") +
+          "</div>" +
+        "</article>" +
+        (more.length
+          ? '<section class="more" aria-labelledby="more-title"><h2 class="section-title" id="more-title">More pins</h2><ul class="grid">' + more.map(cardHTML).join("") + "</ul></section>"
+          : "") +
+      "</div>";
+  }
+
+  function enter(el) {
+    el.classList.remove("view-enter");
+    void el.offsetWidth;
+    el.classList.add("view-enter");
+  }
+
+  /* Links:
+     #/                home
+     #/shop            home, scrolled to the pins
+     #/shop/<name>     home, scrolled to one collection
+     #/how-to-order    home, scrolled to the steps
+     #/<product id>    product page */
+  function parse(hash) {
+    var path = hash.replace(/^#\/?/, "");
+    if (!path) return { view: "home" };
+    if (path === "shop") return { view: "home", target: "shop" };
+    if (path.indexOf("shop/") === 0) return { view: "home", target: "c-" + path.slice(5) };
+    if (path === "how-to-order") return { view: "home", target: "how" };
+    var id = decodeURIComponent(path);
+    var p = products.filter(function (x) { return x.id === id; })[0];
+    return p ? { view: "product", product: p } : { view: "home" };
+  }
+
+  function route() {
+    var r = parse(location.hash);
+
+    if (r.view === "product") {
+      var p = r.product;
+      if (!home.hidden) homeScroll = window.scrollY;
+      renderDetail(p);
+      home.hidden = true;
+      detail.hidden = false;
+      document.title = p.name + " | Bagsy";
+      window.scrollTo(0, 0);
+      if (!firstRoute) {
+        enter(detail);
+        document.getElementById("detail-title").focus({ preventScroll: true });
+      }
+      lastId = p.id;
+    } else {
+      var fromDetail = !detail.hidden;
+      detail.hidden = true;
+      home.hidden = false;
+      document.title = HOME_TITLE;
+      if (fromDetail) enter(home);
+      var target = r.target && document.getElementById(r.target);
+      if (target) {
+        target.scrollIntoView({ block: "start" });
+      } else if (fromDetail) {
+        window.scrollTo(0, homeScroll);
+        var link = lastId && home.querySelector('.card-link[data-id="' + (window.CSS && CSS.escape ? CSS.escape(lastId) : lastId) + '"]');
+        if (link) link.focus({ preventScroll: true });
+      } else if (!firstRoute) {
+        window.scrollTo(0, 0);
+      }
+    }
+    firstRoute = false;
+  }
+
+  /* Menu */
+  function openMenu() {
+    if (typeof menu.showModal === "function") menu.showModal();
+    else menu.setAttribute("open", "");
+    menuOpen.setAttribute("aria-expanded", "true");
+  }
+  function closeMenu() {
+    if (typeof menu.close === "function") menu.close();
+    else menu.removeAttribute("open");
+    menuOpen.setAttribute("aria-expanded", "false");
+  }
+  menuOpen.addEventListener("click", openMenu);
+  document.getElementById("menu-close").addEventListener("click", closeMenu);
+  /* Keep the button's state in step with the drawer, however it was closed (Esc, link, or the X). */
+  new MutationObserver(function () {
+    menuOpen.setAttribute("aria-expanded", menu.open ? "true" : "false");
+  }).observe(menu, { attributes: true, attributeFilter: ["open"] });
+  menu.addEventListener("click", function (event) {
+    var r = menu.getBoundingClientRect();
+    var outside = event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom;
+    if (event.target === menu && outside) { closeMenu(); return; }
+    var link = event.target.closest("a");
+    if (!link) return;
+    closeMenu();
+    if (link.getAttribute("href") === location.hash) route();
+  });
+
+  /* Clicking a link to the page you are already on still scrolls to it. */
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest('a[href^="#/"]');
+    if (!link || menu.contains(link)) return;
+    if (link.getAttribute("href") === location.hash) {
+      event.preventDefault();
+      route();
+    }
+  });
+
+  renderStrap();
+  renderCollections();
+  renderNav();
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
 </body>
 </html>
