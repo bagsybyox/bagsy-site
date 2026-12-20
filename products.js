@@ -26,7 +26,7 @@
 /* The three lines, in the order they appear on the page and in the menu. */
 window.BAGSY_COLLECTIONS = [
   { name: "Nods", quote: "It's just a fandom thing.", blurb: "Pins and charms for the things you love, with no logos and no character faces." },
-  { name: "Halves", quote: "Someone gave it to me.", blurb: "Pairs on a card that snaps in two. Keep one, give one." },
+  { name: "Halves", blurb: "Pairs on a card that snaps in two. Keep one, give one." },
   { name: "Undercover", quote: "It's actually useful.", blurb: "Charms that do a job, so your bag looks good and works harder." }
 ];
 
