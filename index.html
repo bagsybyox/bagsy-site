@@ -3,36 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bagsy | Bag pins and charms under ₹199</title>
-<meta name="description" content="Bagsy. Little things that make your bag yours. Bag pins and charms under 199 rupees, picked in Delhi and tested by us.">
-<meta name="theme-color" content="#FFFFFF">
-<meta property="og:title" content="Bagsy | Bag pins and charms under ₹199">
+<title>Bagsy | Bag pins and charms from ₹79</title>
+<meta name="description" content="Bagsy. Little things that make your bag yours. Bag pins and charms from 79 to 199 rupees, picked in Delhi and tested by us.">
+<meta name="theme-color" content="#4A3A2F">
+<meta property="og:title" content="Bagsy | Bag pins and charms from ₹79">
 <meta property="og:description" content="Little things that make your bag yours.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234A3A2F'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-size='44' font-weight='700' text-anchor='middle' fill='%23C9A27E'%3Eb%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&amp;family=Shrikhand&amp;display=swap">
 <style>
   :root {
     --bark: #4A3A2F;
-    --bark-deep: #3E3128;
-    --saddle: #574536;
-    --strap: #5E4A3B;
+    --bark-deep: #3A2C23;
     --cream: #EFE6DA;
-    --oat: #D8CBBB;
+    --paper: #F7F0E7;
     --caramel: #C9A27E;
     --white: #FFFFFF;
-    --ink: #3E3128;
-    --ink-soft: #75604F;
-    --price: #8B5E3C;
-    --edge: #2F241D;
-    --line: #EADFD2;
-    --serif: "Young Serif", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --wrap: 1120px;
-    --gutter: clamp(16px, 4.5vw, 40px);
-    --header-h: 60px;
+    --ink: #33271F;
+    --ink-soft: #6F5B4C;
+    --line: #E6DACB;
+    --field: #BFAE9C;
+    --display: "Shrikhand", Georgia, serif;
+    --sans: "Anek Latin", ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+    --wrap: 1200px;
+    --gutter: clamp(16px, 4.5vw, 44px);
+    --header-h: 64px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   [hidden] { display: none !important; }
@@ -41,7 +40,7 @@
     min-height: 100vh; min-height: 100dvh;
     display: flex; flex-direction: column;
     background: var(--white); color: var(--ink);
-    font-family: var(--sans); font-size: 16px; line-height: 1.6;
+    font-family: var(--sans); font-size: 1.0625rem; line-height: 1.5;
     overflow-x: hidden;
   }
   body:has(dialog[open]) { overflow: hidden; }
@@ -49,297 +48,308 @@
   a { color: inherit; text-decoration: none; }
   button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
   ul, ol { list-style: none; }
-  :focus-visible { outline: 2px solid var(--bark); outline-offset: 3px; border-radius: 6px; }
+  svg { display: block; }
+  :focus-visible { outline: 3px solid var(--bark); outline-offset: 3px; border-radius: 6px; }
   [tabindex="-1"]:focus { outline: none; }
 
   .wrap { width: 100%; max-width: calc(var(--wrap) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+  .section-title { font-weight: 700; font-stretch: 112%; font-size: clamp(1.75rem, 3.6vw, 2.75rem); line-height: 1.08; letter-spacing: -.022em; text-wrap: balance; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 2px 30px 0; border-radius: 12px; background: var(--bark); color: var(--white); font-weight: 650; font-size: 1.125rem; transition: background-color .15s ease; }
+  .btn:hover { background: var(--bark-deep); }
 
   /* Announcement strip */
-  .notice { background: var(--bark); color: var(--cream); font-size: .8125rem; line-height: 1.4; text-align: center; padding: 8px var(--gutter); }
-  .notice a { text-decoration: underline; text-underline-offset: 3px; }
+  .notice { background: var(--bark); color: var(--cream); font-size: .9375rem; line-height: 1.35; text-align: center; padding: 8px var(--gutter) 6px; }
 
   /* Header */
   .site-header { position: sticky; top: 0; z-index: 10; background: var(--white); border-bottom: 1px solid var(--line); }
   .bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: var(--header-h); }
-  .bar-start { display: flex; align-items: center; gap: 4px; }
-  .bar-end { display: flex; justify-content: flex-end; }
-  .icon-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; margin-inline: -10px; border-radius: 12px; color: var(--ink); }
-  .icon-btn:hover { color: var(--price); }
-  .menu .icon-btn { color: var(--cream); }
-  .menu .icon-btn:hover { color: var(--caramel); }
-  .icon-btn svg { width: 24px; height: 24px; }
-  .wordmark { display: inline-flex; align-items: center; gap: 8px; color: var(--bark); font-family: var(--serif); font-size: 1.375rem; line-height: 1; padding-block: 8px; }
-  .wordmark svg { width: 14px; height: auto; }
-  .menu .wordmark, .site-footer .wordmark { color: var(--caramel); }
-  .bar-links { display: none; gap: 24px; margin-left: 28px; font-size: .9375rem; }
-  .bar-links a { padding-block: 8px; color: var(--oat); }
-  .bar-links a:hover { color: var(--cream); }
+  .bar-start { display: flex; align-items: center; gap: 20px; }
+  .bar-end { display: flex; align-items: center; justify-content: flex-end; gap: 20px; }
+  .icon-btn { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; margin-inline: -10px; border-radius: 12px; }
+  .icon-btn:hover { background: var(--paper); }
+  .icon-btn svg { width: 25px; height: 25px; }
+  .brand { display: inline-block; color: var(--bark); }
+  .logo { display: block; width: auto; height: 50px; }
+  .bar-link { display: none; font-weight: 550; padding-block: 10px; }
+  .bar-link:hover { text-decoration: underline; text-decoration-color: var(--caramel); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 
   /* Menu drawer */
   .menu {
     position: fixed; inset: 0 auto 0 0; margin: 0;
-    width: min(86vw, 360px); height: 100%; max-height: none; max-width: none;
-    border: 0; padding: 0;
-    background: var(--bark-deep); color: var(--cream);
-    overflow-y: auto;
+    width: min(86vw, 370px); height: 100%; max-height: none; max-width: none;
+    border: 0; padding: 0; background: var(--bark); color: var(--cream); overflow-y: auto;
   }
-  .menu::backdrop { background: rgba(28, 21, 16, .45); }
+  .menu::backdrop, .sheet::backdrop { background: rgba(28, 21, 16, .5); }
   .menu :focus-visible { outline-color: var(--caramel); }
   .menu[open] { animation: drawer-in .26s cubic-bezier(.2, .8, .2, 1); }
-  .menu[open]::backdrop { animation: fade-in .26s ease-out; }
+  .menu[open]::backdrop, .sheet[open]::backdrop { animation: fade-in .26s ease-out; }
   @keyframes drawer-in { from { transform: translateX(-100%); } }
   @keyframes fade-in { from { opacity: 0; } }
   .menu-inner { display: flex; flex-direction: column; min-height: 100%; padding: 8px 24px 28px; }
   .menu-top { display: flex; align-items: center; justify-content: space-between; min-height: var(--header-h); margin-bottom: 12px; }
   .menu-top .icon-btn { margin-inline: 0 -10px; }
-  .menu-group + .menu-group { margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(201, 162, 126, .2); }
-  .menu-heading { color: var(--oat); font-size: .875rem; margin-bottom: 4px; }
-  .menu-link { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-height: 48px; padding-block: 10px; font-family: var(--serif); font-size: 1.375rem; line-height: 1.2; }
-  .menu-link:hover { color: var(--caramel); }
-  .menu-link small { font-family: var(--sans); font-size: .875rem; color: var(--oat); }
-  .menu-plain { display: flex; align-items: center; min-height: 44px; font-size: 1rem; }
-  .menu-plain:hover { color: var(--caramel); }
-  .menu-note { margin-top: auto; padding-top: 28px; color: var(--oat); font-size: .8125rem; }
-  .menu-mail { color: var(--oat); font-size: .875rem; overflow-wrap: anywhere; }
+  .menu .icon-btn:hover { background: rgba(255, 255, 255, .08); }
+  .menu .brand { color: var(--cream); }
+  .menu-link { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 14px; min-height: 64px; font-weight: 650; font-size: 1.375rem; }
+  .menu-link small { font-size: 1rem; font-weight: 400; color: #D8CBBB; }
+  .menu-link:hover, .menu-plain:hover { text-decoration: underline; text-decoration-color: var(--caramel); text-underline-offset: 6px; }
+  .menu-link svg { width: 44px; height: 44px; }
+  .menu-group + .menu-group { margin-top: 20px; padding-top: 16px; border-top: 1px dashed rgba(201, 162, 126, .5); }
+  .menu-plain { display: flex; align-items: center; min-height: 46px; font-size: 1.125rem; }
+  .menu-note { margin-top: auto; padding-top: 28px; color: #D8CBBB; font-size: .9375rem; }
 
-  /* Hero */
-  .hero { padding-block: clamp(36px, 7vw, 80px) 0; }
-  .hero-title { font-family: var(--serif); font-weight: 400; font-size: clamp(2.25rem, 7vw, 4.5rem); line-height: 1.04; letter-spacing: -.015em; max-width: 13ch; text-wrap: balance; }
-  .hero-sub { margin-top: 18px; max-width: 42ch; color: var(--ink-soft); font-size: 1.0625rem; }
-  .hero-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 24px; padding: 0 28px; border-radius: 999px; background: var(--bark); color: var(--cream); font-weight: 600; transition: background-color .15s ease; }
-  .hero-cta:hover { background: var(--bark-deep); }
+  /* Hero: the bag, wearing what we sell */
+  .hero { overflow: hidden; }
+  .hero-in { display: grid; }
+  .hero-copy { padding-block: clamp(30px, 6vw, 72px) 20px; }
+  .hero-title { font-family: var(--display); font-weight: 400; font-size: clamp(2.75rem, 12vw, 4rem); line-height: 1; color: var(--bark); }
+  .hero-sub { margin-top: 18px; max-width: 36ch; font-size: 1.1875rem; line-height: 1.45; color: var(--ink-soft); }
+  .hero .btn { margin-top: 22px; }
+  .hero-bag { position: relative; width: calc(100% + 2 * var(--gutter)); margin-inline: calc(-1 * var(--gutter)); aspect-ratio: 700 / 640; }
+  .bag { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .on-bag { position: absolute; left: var(--x); top: var(--y); width: var(--w); display: block; border-radius: 14px; animation: pop .45s cubic-bezier(.2, .9, .3, 1.3) both; animation-delay: var(--d); }
+  .on-bag:focus-visible { outline-color: var(--white); }
+  .on-bag .art { filter: drop-shadow(0 4px 3px rgba(24, 16, 10, .38)); transition: transform .2s ease; transform-origin: 50% 8%; }
+  .on-bag:hover .art { transform: rotate(-5deg) scale(1.04); }
+  .tag { position: absolute; left: 50%; bottom: -13px; transform: translateX(-50%); padding: 3px 9px 0; border-radius: 6px; background: var(--white); color: var(--ink); font-weight: 700; font-size: .875rem; line-height: 1.4; box-shadow: 0 1px 4px rgba(24, 16, 10, .35); }
+  @keyframes pop { from { transform: translateY(-16px) scale(.92); } }
 
-  /* The strap */
-  .strap { --k: .74; position: relative; height: calc(200px * var(--k)); margin-top: clamp(20px, 4vw, 40px); overflow: hidden; }
-  .strap-band { position: absolute; left: -4%; right: -4%; top: 50%; height: 52%; transform: translateY(-50%) rotate(-1.6deg); background: var(--strap); box-shadow: inset 0 10px 0 -8px rgba(0, 0, 0, .12), inset 0 -10px 0 -8px rgba(0, 0, 0, .12); }
-  .strap-band::before, .strap-band::after { content: ""; position: absolute; left: 0; right: 0; border-top: 1.5px dashed rgba(201, 162, 126, .5); }
-  .strap-band::before { top: 9px; }
-  .strap-band::after { bottom: 9px; }
-  .strap-pins { position: relative; height: 100%; display: flex; align-items: center; justify-content: center; gap: clamp(14px, 3.4vw, 44px); padding-inline: var(--gutter); }
-  .strap-pins li { transform: rotate(var(--r)); animation: pin-in .5s cubic-bezier(.2, .9, .3, 1.25) both; animation-delay: var(--d); }
-  .strap-pins a { display: block; border-radius: 50%; }
-  .strap-pins .pin { --s: calc(var(--px) * var(--k) * 1px); transition: transform .25s ease; }
-  .strap-pins a:hover > .pin, .strap-pins a:hover > .pin-pair { transform: translateY(-4px) rotate(-6deg); }
-  @keyframes pin-in { from { opacity: 0; transform: translateY(-18px) rotate(var(--r)) scale(.9); } }
+  /* The band under the bag */
+  .facts { background: var(--bark); color: var(--cream); scroll-margin-top: var(--header-h); }
+  .facts ul { display: grid; gap: 18px; padding-block: 30px 28px; }
+  .facts li { display: grid; gap: 1px; }
+  .facts strong { font-weight: 700; font-size: 1.25rem; line-height: 1.25; color: var(--white); }
+  .facts span { color: #DDD0C0; }
 
-  /* Pin placeholder */
-  .pin {
-    position: relative; display: block; flex: none;
-    width: var(--s, 62%); aspect-ratio: 1; border-radius: 50%;
-    background: var(--face, var(--oat));
-    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .22), inset 0 -8px 16px rgba(62, 49, 40, .2), 0 5px 0 -1px var(--edge);
+  /* Drawings and photos */
+  .art { display: flex; width: 100%; }
+  .art svg { flex: 1 1 0; min-width: 0; width: 100%; height: auto; overflow: visible; }
+  .art.is-pair svg + svg { margin-left: -4%; }
+  .art img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+
+  /* Shop */
+  .shop { padding-block: clamp(44px, 7vw, 80px) 0; scroll-margin-top: var(--header-h); }
+  .shop-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
+  .count { color: var(--ink-soft); }
+  .shop-blurb { flex-basis: 100%; color: var(--ink-soft); max-width: 60ch; }
+  .shop-blurb:empty { display: none; }
+  .chips { display: flex; gap: 8px; margin: 18px calc(-1 * var(--gutter)) 0; padding: 4px var(--gutter); overflow-x: auto; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 16px 0 10px; border: 1.5px solid var(--line); border-radius: 12px; font-weight: 600; white-space: nowrap; transition: border-color .15s ease; }
+  .chip svg { width: 28px; height: 28px; }
+  .chip.is-all { padding-left: 16px; }
+  .chip:hover { border-color: var(--caramel); }
+  .chip[aria-current="true"] { background: var(--bark); border-color: var(--bark); color: var(--white); }
+  @media (max-width: 479px) {
+    .chip, .chip.is-all { padding-inline: 13px; }
+    .chip svg { display: none; }
   }
-  .pin::before { content: ""; position: absolute; inset: 14%; border-radius: 50%; border: 1.5px dashed rgba(62, 49, 40, .3); }
-  .pin::after { content: ""; position: absolute; left: 15%; top: 9%; width: 40%; height: 26%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 255, 255, .42), rgba(255, 255, 255, 0)); transform: rotate(-24deg); pointer-events: none; }
-  .pin img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
-  .pin.has-img::before { display: none; }
-  .pin-note { position: absolute; inset: 0; display: grid; place-items: center; padding: 22%; text-align: center; color: var(--ink); font-size: .875rem; line-height: 1.35; }
 
-  /* Collections */
-  .shop { padding-block: clamp(36px, 6vw, 64px) 0; }
-  .collection { padding-block: clamp(28px, 5vw, 48px); scroll-margin-top: calc(var(--header-h) + 8px); }
-  .collection + .collection { border-top: 1px solid var(--line); }
-  .collection-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
-  .section-title { font-family: var(--serif); font-weight: 400; font-size: clamp(1.625rem, 3.2vw, 2rem); line-height: 1.15; }
-  .collection-blurb { color: var(--ink-soft); font-size: .9375rem; margin-top: 4px; }
-  .count { color: var(--ink-soft); font-size: .875rem; white-space: nowrap; padding-bottom: 4px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 12px; margin-top: 22px; }
+  .card { display: flex; flex-direction: column; min-width: 0; }
+  .card-link { display: block; border-radius: 14px; }
 
-  /* White product cards */
-  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .card { display: flex; flex-direction: column; min-width: 0; background: var(--white); color: var(--ink); border: 1px solid var(--line); border-radius: 16px; padding: 8px 8px 12px; transition: border-color .15s ease; }
-  .card:hover { border-color: var(--caramel); }
-  .card-link { display: block; border-radius: 10px; }
-  .card-media { --edge: rgba(74, 58, 47, .26); display: grid; place-items: center; aspect-ratio: 1; background: var(--white); border-radius: 10px; }
-  .card-media .pin { --s: 64%; transition: transform .25s ease; }
-  .card-link:hover .card-media > .pin, .card-link:hover .card-media > .pin-pair { transform: rotate(-8deg); }
-  .card-name { display: block; margin-top: 8px; padding-inline: 4px; font-family: var(--serif); font-size: 1.0625rem; line-height: 1.3; }
-  .card-link:hover .card-name { text-decoration: underline; text-decoration-color: var(--caramel); text-underline-offset: 4px; }
-  .card-type { padding-inline: 4px; color: var(--ink-soft); font-size: .8125rem; margin-top: 2px; }
-  .card-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding: 10px 4px 0; }
-  .card-price { color: var(--price); font-size: .9375rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .card-buy { display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border-radius: 999px; background: var(--bark); color: var(--cream); font-size: .8125rem; font-weight: 600; transition: background-color .15s ease; }
+  /* Each piece hangs on its Bagsy card. Halves cards tear down the middle. */
+  .hang { position: relative; display: grid; place-items: center; aspect-ratio: 1 / 1.1; padding: 15% 14% 8%; background: var(--white); border: 1.5px solid var(--line); border-radius: 14px; transform-origin: 50% 16px; transition: border-color .15s ease; }
+  .hang::before { content: ""; position: absolute; top: 11px; left: 50%; width: 38px; height: 11px; margin-left: -19px; border-radius: 99px; background: var(--paper); box-shadow: inset 0 1.5px 2px rgba(74, 58, 47, .32); }
+  .hang.is-pair { padding-inline: 5%; }
+  .hang.is-pair::after { content: ""; position: absolute; top: 34px; bottom: 0; left: 50%; border-left: 2px dashed var(--line); }
+  .hang .art { position: relative; z-index: 1; }
+  .hang .is-pair { gap: 8%; }
+  .hang .art.is-pair svg + svg { margin-left: 0; }
+  .card-link:hover .hang { border-color: var(--caramel); animation: swing .7s ease-in-out; }
+  @keyframes swing { 25% { transform: rotate(-2.6deg); } 55% { transform: rotate(1.8deg); } 80% { transform: rotate(-.8deg); } }
+  .card-name { display: block; margin-top: 12px; font-weight: 650; font-size: 1.125rem; line-height: 1.25; }
+  .card-link:hover .card-name { text-decoration: underline; text-decoration-color: var(--caramel); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .card-type { color: var(--ink-soft); font-size: 1rem; line-height: 1.35; }
+  .card-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 8px; }
+  .card-price { font-weight: 700; font-size: 1.25rem; white-space: nowrap; }
+  .card-buy { min-height: 44px; min-width: 64px; padding: 2px 18px 0; border-radius: 10px; background: var(--bark); color: var(--white); font-weight: 650; transition: background-color .15s ease; }
   .card-buy:hover { background: var(--bark-deep); }
+  .gift { display: flex; flex-direction: column; justify-content: flex-end; min-height: 100%; padding: 18px; border-radius: 14px; background: var(--bark); color: var(--cream); }
+  .gift .art { margin-block: auto; padding-top: 12px; }
+  .gift strong { margin-top: 18px; font-weight: 700; font-size: clamp(1.1875rem, 2.2vw, 1.5rem); line-height: 1.15; color: var(--white); }
+  .gift p { margin-top: 6px; line-height: 1.35; }
+  .gift u { display: block; margin-top: 12px; font-weight: 650; text-decoration-color: var(--caramel); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .drawn { margin-top: 26px; color: var(--ink-soft); }
+  .empty { grid-column: 1 / -1; color: var(--ink-soft); }
+  .empty a, .noscript a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Reasons */
+  .reasons { padding-block: clamp(56px, 9vw, 104px); }
+  .reasons .section-title { max-width: 21ch; }
+  .reasons-intro { margin-top: 10px; color: var(--ink-soft); font-size: 1.1875rem; }
+  .reason-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 28px; }
+  .reason { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: center; gap: 18px; height: 100%; padding: 20px; border-radius: 18px; background: var(--tint); }
+  .reason h3 { font-family: var(--display); font-weight: 400; font-size: clamp(1.5rem, 7.6vw, 1.875rem); line-height: 1.1; color: var(--bark); }
+  .reason p { margin-top: 6px; line-height: 1.4; }
+  .reason u { display: inline-block; margin-top: 10px; font-weight: 650; text-decoration-color: var(--bark); text-underline-offset: 5px; }
+  .reason:hover u, .gift:hover u { text-decoration-thickness: 3px; }
+
+  /* The Bagsy card */
+  .pack { background: var(--paper); overflow: hidden; }
+  .pack-in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; align-items: center; padding-block: clamp(48px, 8vw, 88px); }
+  .pack p { margin-top: 12px; color: var(--ink-soft); max-width: 46ch; }
+  .snap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 470px; width: 94%; margin-inline: auto; }
+  .snap-half { position: relative; min-width: 0; display: flex; flex-direction: column; aspect-ratio: 3 / 4.5; padding: 14% 12% 11%; background: var(--white); border: 1.5px solid var(--line); }
+  .snap-half:first-child { border-radius: 16px 0 0 16px; border-right: 2px dashed var(--caramel); transform: rotate(-4deg) translate(-5px, 4px); }
+  .snap-half:last-child { border-radius: 0 16px 16px 0; border-left: 2px dashed var(--caramel); transform: rotate(5deg) translate(8px, -4px); }
+  .snap-half b { color: var(--bark); }
+  .snap-half .logo { height: auto; width: 56%; }
+  .snap-half .art { margin: 9% 0 auto; }
+  .snap-half em { font-style: normal; font-weight: 700; }
+  .snap-half i { font-style: normal; display: block; margin-top: 8px; padding-bottom: 3px; border-bottom: 1.5px dashed var(--caramel); color: var(--ink-soft); }
 
   /* How to order */
-  .how { padding-block: clamp(40px, 7vw, 72px) clamp(56px, 9vw, 96px); scroll-margin-top: calc(var(--header-h) + 8px); }
-  .how-intro { color: var(--ink-soft); margin-top: 6px; max-width: 48ch; }
-  .steps { display: grid; gap: 12px; margin-top: 24px; counter-reset: step; }
-  .step { counter-increment: step; display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; padding: 18px; border: 1px solid var(--line); border-radius: 16px; }
-  .step::before { content: counter(step); grid-row: span 2; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--caramel); color: var(--bark-deep); font-weight: 600; font-size: .9375rem; }
-  .step h3 { font-family: var(--serif); font-weight: 400; font-size: 1.1875rem; line-height: 1.3; padding-top: 4px; }
-  .step p { color: var(--ink-soft); font-size: .9375rem; }
-
-  .empty { grid-column: 1 / -1; color: var(--ink-soft); max-width: 44ch; }
-  .empty a, .noscript a { color: var(--ink); text-decoration: underline; text-decoration-color: rgba(201, 162, 126, .7); text-underline-offset: 4px; }
-  .noscript { color: var(--ink-soft); margin-top: 16px; }
+  .how { padding-block: clamp(56px, 9vw, 104px); scroll-margin-top: var(--header-h); }
+  .how-intro { margin-top: 10px; color: var(--ink-soft); font-size: 1.1875rem; max-width: 52ch; }
+  .steps { display: grid; gap: 24px; margin-top: 30px; counter-reset: step; }
+  .step { counter-increment: step; display: grid; grid-template-columns: 52px 1fr; column-gap: 12px; }
+  .step::before { content: counter(step); grid-row: span 2; font-family: var(--display); font-size: 3.25rem; line-height: .95; color: #A9784C; }
+  .step h3 { font-weight: 700; font-size: 1.3125rem; line-height: 1.25; }
+  .step p { color: var(--ink-soft); margin-top: 4px; max-width: 40ch; }
 
   /* Product page */
-  .product-page { padding-block: 16px clamp(56px, 9vw, 96px); }
-  .crumbs { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; min-height: 44px; color: var(--ink-soft); font-size: .875rem; }
-  .crumbs a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-  .crumbs svg { width: 14px; height: 14px; opacity: .7; }
-  .detail { display: grid; gap: 24px; margin-top: 8px; }
-  .detail-media { --edge: rgba(74, 58, 47, .26); display: grid; place-items: center; aspect-ratio: 1; background: var(--white); border: 1px solid var(--line); border-radius: 24px; }
-  .detail-media .pin { --s: 64%; }
-  .detail-title { font-family: var(--serif); font-weight: 400; font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.05; letter-spacing: -.01em; }
-  .detail-type { color: var(--ink-soft); margin-top: 6px; }
-  .detail-price { margin-top: 16px; color: var(--price); font-size: 1.625rem; font-variant-numeric: tabular-nums; }
-  .detail-price.is-soon { font-size: 1.25rem; }
-  .detail-blurb { margin-top: 14px; max-width: 46ch; font-size: 1.0625rem; }
-  .btn-buy { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 52px; margin-top: 24px; padding: 0 32px; border-radius: 999px; background: var(--bark); color: var(--cream); font-size: 1.0625rem; font-weight: 600; transition: background-color .15s ease; }
-  .btn-buy:hover { background: var(--bark-deep); }
-  .btn-buy svg { width: 18px; height: 18px; }
-  .buy-note { margin-top: 10px; color: var(--ink-soft); font-size: .875rem; overflow-wrap: anywhere; }
-  .specs { margin-top: 28px; border-top: 1px solid var(--line); }
-  .specs div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: .9375rem; }
-  .specs dt { color: var(--ink-soft); }
-  .more { margin-top: clamp(48px, 8vw, 80px); }
-  .more .section-title { margin-bottom: 20px; }
-
-  /* Order sheet */
-  .sheet {
-    margin: auto auto 0; width: 100%; max-width: 100%; max-height: 92vh; max-height: 92dvh;
-    border: 0; padding: 0; border-radius: 20px 20px 0 0;
-    background: var(--white); color: var(--ink); overflow: hidden;
-  }
-  .sheet[open] { display: flex; animation: sheet-up .3s cubic-bezier(.2, .8, .2, 1); }
-  .sheet::backdrop { background: rgba(28, 21, 16, .45); }
-  .sheet[open]::backdrop { animation: fade-in .26s ease-out; }
-  @keyframes sheet-up { from { transform: translateY(100%); } }
-  .sheet-inner { display: flex; flex-direction: column; width: 100%; max-height: inherit; }
-  .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--line); }
-  .sheet-product { display: flex; align-items: center; gap: 12px; min-width: 0; }
-  .sheet-product .pin { --s: 42px; --edge: rgba(74, 58, 47, .26); }
-  .sheet-product .pin::before { inset: 18%; }
-  .sheet-product strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.0625rem; line-height: 1.25; }
-  .sheet-product span { display: block; color: var(--ink-soft); font-size: .8125rem; }
-  .sheet-head .icon-btn { margin-inline: 0 -10px; }
-  .sheet-body { flex: 1; overflow-y: auto; padding: 18px 20px 8px; overscroll-behavior: contain; }
-  .progress { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  .progress span { height: 4px; border-radius: 2px; background: var(--line); transition: background-color .2s ease; }
-  .progress span.is-on { background: var(--bark); }
-  .step-count { margin-top: 10px; color: var(--ink-soft); font-size: .8125rem; }
-  .sheet-title { font-family: var(--serif); font-weight: 400; font-size: 1.5rem; line-height: 1.2; margin: 2px 0 18px; }
-  .field { margin-bottom: 16px; }
-  .field label, .field .label { display: block; margin-bottom: 6px; font-size: .9375rem; font-weight: 600; }
-  .field .optional { font-weight: 400; color: var(--ink-soft); }
-  .hint { margin: -2px 0 6px; color: var(--ink-soft); font-size: .8125rem; }
-  .field input, .field textarea {
-    display: block; width: 100%; min-height: 48px; padding: 12px 14px;
-    border: 1px solid #CBBBA9; border-radius: 12px; background: var(--white); color: var(--ink);
-    font: inherit; font-size: 16px; line-height: 1.4;
-  }
-  .field textarea { min-height: 84px; resize: vertical; }
-  .field input:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--bark); outline-offset: 0; border-color: var(--bark); border-radius: 12px; }
-  .field [aria-invalid="true"] { border-color: #B3261E; }
-  .error { margin-top: 6px; color: #B3261E; font-size: .8125rem; }
-  .error:empty { display: none; }
-  .row-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
-  .stepper { display: inline-flex; align-items: center; border: 1px solid #CBBBA9; border-radius: 999px; }
-  .stepper button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; font-size: 1.25rem; line-height: 1; }
-  .stepper button:hover { background: #F5EFE8; }
-  .stepper output { min-width: 32px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .draft-intro { color: var(--ink-soft); font-size: .9375rem; margin-bottom: 14px; }
-  .draft { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-  .draft-meta div { display: flex; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: .875rem; }
-  .draft-meta dt { flex: none; width: 56px; color: var(--ink-soft); }
-  .draft-meta dd { min-width: 0; overflow-wrap: anywhere; }
-  .draft-body { margin: 0; padding: 14px; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--sans); font-size: .875rem; line-height: 1.55; color: var(--ink); }
-  .send { display: grid; gap: 10px; margin-top: 16px; }
-  .send-note { margin-top: 12px; color: var(--ink-soft); font-size: .8125rem; }
-  .status { min-height: 1.2em; margin-top: 4px; color: var(--ink); font-size: .875rem; text-align: center; }
-  .status:empty { display: none; }
-  .sheet-foot { display: flex; gap: 10px; padding: 12px 20px; padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); }
-  .btn-main, .btn-line, .btn-text { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 20px; border-radius: 999px; font-size: 1rem; font-weight: 600; text-align: center; transition: background-color .15s ease, border-color .15s ease; }
-  .btn-main { flex: 1; background: var(--bark); color: var(--cream); }
-  .btn-main:hover { background: var(--bark-deep); }
-  .btn-line { border: 1px solid #CBBBA9; color: var(--ink); }
-  .btn-line:hover { border-color: var(--bark); }
-  .btn-text { min-height: 44px; color: var(--ink); text-decoration: underline; text-decoration-color: var(--caramel); text-underline-offset: 4px; }
-  .btn-main svg, .btn-line svg { width: 18px; height: 18px; flex: none; }
-
-  /* Charms and pairs */
-  .pin.is-charm { border-radius: 30%; }
-  .pin.is-charm::before { border-radius: 22%; }
-  .pin-pair { position: relative; display: block; flex: none; width: var(--s, 66%); aspect-ratio: 1; transition: transform .25s ease; }
-  .pin-pair > .pin { --s: 64%; position: absolute; }
-  .pin-pair > .pin:first-child { left: 0; top: 2%; transform: rotate(-8deg); }
-  .pin-pair > .pin:last-child { right: 0; bottom: 2%; transform: rotate(7deg); }
-  .strap-pins .pin-pair { --s: calc(var(--px) * var(--k) * 1.2px); }
-  .detail-media .pin-pair { --s: 74%; }
-  .sheet-product .pin-pair { --s: 48px; }
-  .sheet-product .pin-pair > .pin { --s: 66%; }
-
-  /* Promise and card */
-  .section-intro { color: var(--ink-soft); margin-top: 6px; max-width: 52ch; }
-  .promise { padding-block: clamp(28px, 5vw, 48px) 0; scroll-margin-top: calc(var(--header-h) + 8px); }
-  .promises { display: grid; gap: 12px; margin-top: 20px; }
-  .promises li { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; padding: 18px; border: 1px solid var(--line); border-radius: 16px; }
-  .promises svg { grid-row: span 2; width: 34px; height: 34px; color: var(--price); }
-  .promises h3 { font-family: var(--serif); font-weight: 400; font-size: 1.1875rem; line-height: 1.3; }
-  .promises p { color: var(--ink-soft); font-size: .9375rem; }
-  .collection-quote { font-family: var(--serif); font-size: 1.0625rem; color: var(--price); margin-top: 2px; }
-  .bcard { display: grid; gap: 28px; align-items: center; padding-block: clamp(40px, 7vw, 72px); border-top: 1px solid var(--line); }
-  .bcard-copy p { color: var(--ink-soft); margin-top: 10px; max-width: 48ch; }
-  .bcard-art { position: relative; aspect-ratio: 20 / 19; max-width: 380px; width: 100%; margin-inline: auto; }
-  .bc { position: absolute; width: 58%; aspect-ratio: 5 / 7; padding: 16px; border-radius: 14px; background: var(--bark); color: var(--cream); display: flex; flex-direction: column; gap: 8px; font-size: .8125rem; line-height: 1.35; }
-  .bc-front { left: 0; top: 6px; transform: rotate(-5deg); }
-  .bc-back { right: 0; top: 18px; transform: rotate(4deg); background: var(--bark-deep); }
-  .bc-logo { font-family: var(--serif); font-size: 1.125rem; color: var(--caramel); }
-  .bc-pin { --s: 46px; margin: 4px auto 8px; }
-  .bc-line { display: block; padding-bottom: 4px; border-bottom: 1px dashed rgba(239, 230, 218, .45); color: var(--oat); }
-  .bc-back strong { font-weight: 600; }
-  .bc-back small { margin-top: auto; color: var(--oat); font-size: .75rem; }
-  .how { border-top: 1px solid var(--line); margin-top: clamp(40px, 7vw, 72px); }
-  @media (min-width: 640px) {
-    .promises { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .promises li { grid-template-columns: 1fr; }
-    .promises svg { grid-row: auto; margin-bottom: 8px; }
-  }
-  @media (min-width: 860px) {
-    .bcard { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; }
-  }
+  .product-page { padding-block: 8px clamp(56px, 9vw, 104px); }
+  .crumbs { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 8px; min-height: 48px; color: var(--ink-soft); font-size: 1rem; }
+  .crumbs a { padding-block: 6px; }
+  .crumbs a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+  .crumbs svg { width: 14px; height: 14px; }
+  .detail { display: grid; gap: 26px; }
+  .stage { position: relative; overflow: hidden; display: grid; place-items: center; aspect-ratio: 1; border-radius: 20px; background: var(--white); border: 1.5px solid var(--line); }
+  .stage .hang { width: 100%; height: 100%; aspect-ratio: auto; border: 0; padding: 14% 20% 10%; }
+  .stage .hang.is-pair { padding-inline: 5%; }
+  .stage .hang::before { top: 20px; width: 68px; height: 18px; margin-left: -34px; }
+  .stage .hang.is-pair::after { top: 54px; }
+  .stage-bag { position: absolute; inset: 0; z-index: 2; background: var(--paper); }
+  .worn { position: absolute; left: 39.5%; top: 66%; width: 21%; filter: drop-shadow(0 4px 3px rgba(24, 16, 10, .38)); }
+  .worn-pair { left: 29%; width: 42%; }
+  .worn-charm { left: 58.6%; top: 21%; width: 19.4%; }
+  .views { display: flex; gap: 10px; margin-top: 12px; }
+  .view { position: relative; min-height: 48px; padding: 2px 18px 0; border: 1.5px solid var(--line); border-radius: 12px; font-weight: 600; }
+  .view:hover { border-color: var(--caramel); }
+  .view[aria-pressed="true"] { border-color: var(--bark); box-shadow: inset 0 0 0 1px var(--bark); }
+  .stage-note { margin-top: 10px; color: var(--ink-soft); font-size: 1rem; }
+  .detail-title { font-weight: 750; font-stretch: 112%; font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.02; letter-spacing: -.028em; }
+  .detail-type { margin-top: 6px; color: var(--ink-soft); font-size: 1.125rem; }
+  .detail-price { margin-top: 16px; font-weight: 700; font-size: 2rem; line-height: 1.1; }
+  .detail-price small { font-weight: 400; font-size: 1.125rem; color: var(--ink-soft); }
+  .detail-blurb { margin-top: 14px; max-width: 42ch; font-size: 1.25rem; line-height: 1.4; }
+  .btn-buy { width: 100%; min-height: 56px; margin-top: 22px; font-size: 1.1875rem; }
+  .buy-note { margin-top: 12px; color: var(--ink-soft); max-width: 48ch; }
+  .specs { margin-top: 26px; border-top: 1px solid var(--line); }
+  .specs div { display: grid; grid-template-columns: 7.5em 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .specs dt { font-weight: 650; }
+  .specs dd { color: var(--ink-soft); }
+  .more { margin-top: clamp(56px, 9vw, 96px); }
+  .buybar { position: fixed; inset: auto 0 0; z-index: 9; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px var(--gutter); padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--white); border-top: 1px solid var(--line); }
+  .buybar span { min-width: 0; line-height: 1.25; }
+  .buybar strong { display: block; font-size: 1.25rem; }
+  .buybar .btn { flex: none; min-height: 48px; }
 
   /* Footer */
   .site-footer { background: var(--bark-deep); color: var(--cream); }
   .site-footer :focus-visible { outline-color: var(--caramel); }
-  .foot { display: grid; gap: 24px; padding-block: 36px 32px; font-size: .9375rem; }
-  .foot-brand .wordmark { padding-block: 0; }
-  .foot-brand p { color: var(--oat); margin-top: 10px; max-width: 32ch; }
-  .foot h2 { font-family: var(--sans); font-size: .875rem; font-weight: 600; color: var(--oat); margin-bottom: 6px; }
-  .foot li a, .foot-mail { display: inline-flex; align-items: center; min-height: 36px; }
-  .foot li a:hover, .foot-mail:hover { color: var(--caramel); }
-  .foot-mail { text-decoration: underline; text-decoration-color: rgba(201, 162, 126, .7); text-underline-offset: 4px; overflow-wrap: anywhere; }
-  .foot-note { grid-column: 1 / -1; padding-top: 20px; border-top: 1px solid rgba(201, 162, 126, .16); color: var(--oat); font-size: .8125rem; }
+  .foot { display: grid; gap: 28px; padding-block: 48px 30px; }
+  .foot .brand { color: var(--cream); }
+  .foot .logo { height: clamp(118px, 15vw, 164px); }
+  .foot-brand p { margin-top: 14px; color: #D8CBBB; font-size: 1.125rem; }
+  .foot h2 { font-size: 1.0625rem; font-weight: 700; margin-bottom: 4px; }
+  .foot li a, .foot-mail { display: inline-flex; align-items: center; min-height: 40px; color: #D8CBBB; }
+  .foot li a:hover, .foot-mail:hover { color: var(--white); text-decoration: underline; text-underline-offset: 5px; }
+  .foot-mail { overflow-wrap: anywhere; }
+  .foot-note { grid-column: 1 / -1; padding-top: 20px; border-top: 1px dashed rgba(201, 162, 126, .4); color: #D8CBBB; font-size: .9375rem; }
 
-  .view-enter { animation: view-in .28s ease-out; }
-  @keyframes view-in { from { opacity: 0; transform: translateY(6px); } }
+  .view-enter { animation: fade-in .24s ease-out; }
 
-  @media (max-width: 559px) {
-    .strap-pins li:nth-child(n+5) { display: none; }
-  }
+  /* Order sheet */
+  .sheet { margin: auto auto 0; width: 100%; max-width: 100%; max-height: 92vh; max-height: 92dvh; border: 0; padding: 0; border-radius: 20px 20px 0 0; background: var(--white); color: var(--ink); overflow: hidden; }
+  .sheet[open] { display: flex; animation: sheet-up .3s cubic-bezier(.2, .8, .2, 1); }
+  @keyframes sheet-up { from { transform: translateY(100%); } }
+  .sheet-inner { display: flex; flex-direction: column; width: 100%; max-height: inherit; }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; background: var(--paper); }
+  .sheet-product { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .sheet-product .art { flex: none; width: 52px; }
+  .sheet-product .art.is-pair { width: 92px; }
+  .sheet-product strong { display: block; font-weight: 700; font-size: 1.1875rem; line-height: 1.2; }
+  .sheet-product .line { display: block; color: var(--ink-soft); line-height: 1.3; }
+  .sheet-head .icon-btn { margin-inline: 0 -10px; }
+  .sheet-head .icon-btn:hover { background: var(--cream); }
+  .sheet-body { flex: 1; overflow-y: auto; padding: 18px 20px 8px; overscroll-behavior: contain; }
+  .progress { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .progress span { height: 5px; border-radius: 3px; background: var(--line); transition: background-color .2s ease; }
+  .progress span.is-on { background: var(--bark); }
+  .step-count { margin-top: 10px; color: var(--ink-soft); font-size: 1rem; }
+  .sheet-title { font-weight: 700; font-stretch: 108%; font-size: 1.625rem; line-height: 1.15; letter-spacing: -.015em; margin: 0 0 16px; }
+  .field { margin-bottom: 16px; }
+  .field label, .field .label { display: block; margin-bottom: 4px; font-weight: 650; }
+  .field .optional { font-weight: 400; color: var(--ink-soft); }
+  .hint { margin: -3px 0 6px; color: var(--ink-soft); font-size: 1rem; }
+  .field input, .field textarea { display: block; width: 100%; min-height: 50px; padding: 12px 14px 10px; border: 1.5px solid var(--field); border-radius: 10px; background: var(--white); color: var(--ink); font: inherit; line-height: 1.4; }
+  .field textarea { min-height: 88px; resize: vertical; }
+  .field input:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--caramel); outline-offset: 0; border-color: var(--bark); border-radius: 10px; }
+  .field [aria-invalid="true"] { border-color: #B3261E; }
+  .error { margin-top: 5px; color: #B3261E; font-size: 1rem; line-height: 1.35; }
+  .error:empty { display: none; }
+  .row-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+  .stepper { display: inline-flex; align-items: center; border: 1.5px solid var(--field); border-radius: 10px; }
+  .stepper button { display: grid; place-items: center; width: 48px; height: 46px; border-radius: 9px; font-size: 1.375rem; line-height: 1; }
+  .stepper button:hover { background: var(--paper); }
+  .stepper output { min-width: 34px; text-align: center; font-weight: 700; font-size: 1.125rem; }
+  .draft-intro { color: var(--ink-soft); margin-bottom: 14px; }
+  .draft { border: 1.5px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .draft-meta div { display: flex; gap: 12px; padding: 9px 14px 7px; border-bottom: 1px solid var(--line); font-size: 1rem; }
+  .draft-meta dt { flex: none; width: 58px; color: var(--ink-soft); }
+  .draft-meta dd { min-width: 0; overflow-wrap: anywhere; }
+  .draft-body { margin: 0; padding: 14px; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--sans); font-size: 1rem; line-height: 1.5; }
+  .send { display: grid; gap: 8px; margin-top: 16px; }
+  .send-note { margin-top: 10px; color: var(--ink-soft); font-size: 1rem; line-height: 1.4; }
+  .status { font-weight: 600; text-align: center; }
+  .status:empty { display: none; }
+  .sheet-foot { display: flex; gap: 10px; padding: 12px 20px; padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); }
+  .btn-main, .btn-line, .btn-text { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 2px 20px 0; border-radius: 12px; font-weight: 650; font-size: 1.0625rem; text-align: center; transition: background-color .15s ease, border-color .15s ease; }
+  .btn-main { flex: 1; background: var(--bark); color: var(--white); }
+  .btn-main:hover { background: var(--bark-deep); }
+  .btn-line { border: 1.5px solid var(--field); }
+  .btn-line:hover { border-color: var(--bark); }
+  .btn-text { min-height: 46px; text-decoration: underline; text-decoration-color: var(--caramel); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+
   @media (min-width: 640px) {
-    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .btn-buy { width: auto; }
-    .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .step { grid-template-columns: 1fr; }
-    .step::before { grid-row: auto; margin-bottom: 8px; }
-    .foot { grid-template-columns: 1.4fr 1fr 1fr; }
-  }
-  @media (min-width: 640px) {
-    .sheet { margin: auto; width: calc(100% - 48px); max-width: 480px; max-height: min(760px, 90vh); border-radius: 20px; }
+    .sheet { margin: auto; width: calc(100% - 48px); max-width: 490px; max-height: min(780px, 90vh); border-radius: 20px; }
     .sheet[open] { animation: fade-in .2s ease-out; }
   }
-  @media (min-width: 720px) {
-    .strap { --k: 1; }
+  @media (min-width: 700px) {
+    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 18px; }
+    .facts ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+    .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+    .step { grid-template-columns: 1fr; align-content: start; }
+    .step::before { grid-row: auto; margin-bottom: 12px; font-size: 4.5rem; }
+    .foot { grid-template-columns: 2fr 1fr 1.2fr; align-items: start; }
   }
-  @media (min-width: 860px) {
-    .detail { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: start; margin-top: 16px; }
-    .detail-info { padding-top: 24px; }
+  @media (min-width: 900px) {
+    :root { --header-h: 78px; }
+    .bar-link { display: inline-block; }
+    .bar .logo { height: 58px; }
+    .hero-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1.16fr); gap: 24px; align-items: center; }
+    .hero-copy { padding-block: 32px 48px; }
+    .hero-title { font-size: clamp(3.5rem, 6.4vw, 5.5rem); }
+    .hero-bag { width: auto; margin-inline: 0; align-self: end; }
+    .tag { font-size: 1.0625rem; bottom: -12px; }
+    .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 22px; }
+    .reason-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .reason { grid-template-columns: 1fr; align-content: start; gap: 22px; padding: 30px 28px 28px; }
+    .reason .art { height: 190px; align-items: center; justify-content: center; }
+    .reason .art svg { flex: 0 1 180px; }
+    .reason h3 { font-size: 2.25rem; }
+    .pack-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; }
+    .pack .snap { order: 2; }
+    .detail { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 60px; align-items: start; }
+    .detail-info { padding-top: 12px; }
+    .btn-buy { max-width: 380px; }
+    .buybar { display: none; }
   }
-  @media (min-width: 960px) {
-    .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
-    .card { padding: 10px 10px 14px; }
+  @media (max-width: 899px) {
+    body:has(.buybar:not([hidden])) .site-footer { padding-bottom: 76px; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -347,27 +357,23 @@
 </style>
 </head>
 <body>
-<p class="notice">Pins and charms under &#8377;199. Free swap if it breaks in 30 days.</p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 402 210"><path d="M134.5 56V48A60 40 0 0 1 254.5 48V56" fill="none" stroke="currentColor" stroke-width="16"/><path d="M31 52H346.4A30 30 0 0 0 379.3 86.8L383.8 154.4Q385 173.4 366 173.4H100L52 207.4L57 173.4H23Q4 173.4 5.3 154.4L10.7 71Q12 52 31 52ZM102.7 73.6Q107.7 75.6 110.3 79Q112.9 82.5 112.9 87Q112.9 89.6 112.2 91.7Q109.3 101.6 95.8 104.3Q100.5 105.7 103.3 108.8Q106 112 106 116.7Q106 118.9 105.2 121.8Q103.1 129.5 96.6 133.1Q90 136.8 78.1 136.8L37.3 136.8Q35.3 136.8 34.1 136.1Q33 135.4 33 134.3Q33 133.7 33.3 133Q33.7 131.9 34.6 131.3Q35.5 130.7 35.6 130.6Q37.2 129.7 38.2 128.6Q39.2 127.6 39.9 125.3L51.8 83Q52.2 81.7 52.2 80.6Q52.2 79.5 51.9 78.8Q51.5 78 50.9 77Q50.1 75.8 50.1 75Q50.1 74.7 50.2 73.9Q50.6 72.6 52 72.1Q53.3 71.5 56 71.5L91.1 71.5Q97.8 71.5 102.7 73.6ZM87.4 85.5Q87.4 80.4 81.6 80.4L77.2 80.4L72 98.7L76.3 98.7Q80.4 98.7 82.8 96.7Q85.2 94.7 86.7 89.5Q87.4 87.3 87.4 85.5ZM80.2 114Q80.2 108.7 74.2 108.7L69.3 108.7L63.7 128L68.7 128Q72.9 128 75.4 125.9Q78 123.8 79.6 118.3Q80.2 115.9 80.2 114ZM163.1 89.1Q169.9 93.3 169.9 101.8Q169.9 105.1 168.7 109.2L164.7 122.7Q164.6 123.1 164.6 123.7Q164.6 125.3 165.9 125.3Q167.1 125.3 167.9 124.2Q168.7 123.2 169 123.2Q169.5 123.2 169.9 123.9Q170.2 124.6 170.2 125.4Q170.3 128.1 168.2 130.8Q166.1 133.6 162.6 135.3Q159 137.1 154.8 137.1Q149.7 137.1 146.1 135.2Q142.5 133.4 141.1 129.8Q138.1 133.3 134.1 135.2Q130.1 137.1 125.5 137.1Q120.3 137.1 116.8 135.1Q113.3 133.1 111.5 129.9Q109.8 126.7 109.8 123.2Q109.8 121.6 110.1 120.2Q111.7 113.4 116.9 110Q122.2 106.5 129.4 106.5Q137.6 106.5 145.4 109.1L147.9 102.6Q149.1 98.5 149.1 96.2Q149 93.9 147.6 92.7Q146.1 91.5 143 91.5Q143.6 93.1 143.6 94.8Q143.6 98.4 140.9 101Q138.1 103.7 133.1 103.7Q128.3 103.7 125.6 101.6Q122.9 99.5 122.9 96.3Q122.9 91.4 128.3 88.2Q133.8 85 145.1 85Q156.4 85 163.1 89.1ZM135.2 116.8Q133.4 118.9 133.4 121.3Q133.4 122.9 134.2 123.9Q134.9 124.9 136.3 124.9Q137.6 124.9 139.1 123.8Q140.6 122.8 141.3 120.7L143.3 115Q141.7 114.7 139.6 114.7Q136.9 114.7 135.2 116.8ZM239.7 70.3Q242.7 71.6 244.6 73.9Q246.5 76.3 246.5 78.9Q246.5 84.7 238.7 84.7Q236.4 84.7 235.2 84.3Q234 84 232.3 83.2Q232 83.9 232 85.2Q232 86.7 232.6 88.9Q233.1 91.1 233.9 92.9Q236 96 236 100.2Q236 102 235.5 104.7Q234.3 109.8 230.3 114Q226.4 118.2 220.1 120.6Q213.9 123 206.5 123Q200.8 123 195.8 122.2Q194.3 123.5 194.3 125.4Q194.3 126.6 195.5 127.5Q196.7 128.3 199.4 128.3L214.1 128.3Q221.7 128.3 225.9 130.9Q230.1 133.5 230.1 138.3Q230.1 140.1 229.5 141.9Q228.3 145.7 224.1 149Q220 152.3 212.4 154.4Q204.9 156.4 194.1 156.4Q184.5 156.4 177.8 154.8Q171.2 153.1 167.9 150.2Q164.6 147.3 164.6 143.8Q164.6 143 165 141.4Q165.9 138.6 169 136.8Q172.1 135 179.1 134.4Q176.8 132.1 176.8 129Q176.8 127.9 177.1 126.7Q178.6 121.6 186.3 119.2Q178.9 115.2 178.9 107.4Q178.9 105.3 179.5 102.9Q180.7 97.8 184.7 93.6Q188.7 89.5 195 87Q201.3 84.6 208.7 84.6Q220.4 84.6 227 87.6Q225.6 85.4 224.7 82.8Q223.9 80.2 223.9 78Q223.9 74.3 226.3 71.6Q228.7 69 233.6 69Q236.7 69 239.7 70.3ZM213.9 96.1Q213.9 92.8 211.1 92.8Q208.6 92.8 206.8 95.2Q205 97.6 203.1 103.8Q201.6 108.9 201.6 111.5Q201.6 114.8 204.3 114.8Q206.8 114.8 208.6 112.3Q210.5 109.9 212.3 103.8Q213.9 98.8 213.9 96.1ZM192.8 138.2Q190.1 138.2 187.8 137.9Q186.7 139.4 186.7 141.8Q186.8 144.3 188.7 145.3Q190.6 146.4 194.6 146.4Q199.5 146.4 202.6 145Q205.7 143.5 205.7 140.7Q205.7 139.6 204.8 138.9Q203.9 138.2 202.2 138.2ZM282.8 85.6Q288.7 87 291.9 89.7Q295.1 92.3 295.1 95.7Q295.1 99.1 292.4 101.2Q289.7 103.4 284.9 103.4Q280 103.4 276.6 100.9Q273.2 98.5 273.2 94.8Q273.2 93.5 273.6 92.3Q271.8 91.8 270.5 91.8Q268 91.8 266.4 93Q264.8 94.2 264.9 96.3Q264.9 98.9 267.4 100.7Q270 102.4 275.6 105.1Q280.5 107.2 283.7 109Q286.9 110.8 289.1 113.6Q291.3 116.3 291.3 120.1Q291.3 120.8 290.9 123Q289.4 129.6 282.2 133.4Q275.1 137.2 263.4 137.2Q250.3 137.2 242.6 133.7Q234.9 130.2 234.9 124Q234.9 119.8 237.4 117.6Q240 115.5 244.2 115.5Q249.1 115.5 252.6 118.5Q256 121.5 256 126.2Q256 127.5 255.8 128.9Q258.1 129.5 260.3 129.5Q262.8 129.5 264.5 128.1Q266.1 126.7 266.1 124.3Q266 122 263.9 120.4Q261.7 118.8 257 116.5Q252.6 114.5 249.8 112.7Q246.9 110.8 244.9 108.1Q242.9 105.4 242.9 101.6Q242.9 93.6 249.6 88.8Q256.3 84.1 268.7 84.1Q276.8 84.1 282.8 85.6ZM353.4 88.5Q356 91.9 356 97.9Q356 103.1 354.1 109.1Q350.5 121.1 342.5 131.8Q334.5 142.5 324.2 149Q313.9 155.4 303.6 155.4Q298.5 155.4 294.8 153.7Q291.1 151.9 289.2 149Q287.3 146 287.3 142.7Q287.3 141.2 287.8 139.5Q288.7 136.7 290.7 135.2Q292.8 133.8 295.6 133.8Q300.1 133.8 303 136.9Q305.9 140 306.7 145.3Q313 145 318.3 140Q313.3 139.1 310.9 136.6Q308.5 134.1 307.6 128.8L303.7 104.8Q303.4 102.9 302.8 102.2Q302.3 101.4 301.4 101.4Q300.7 101.4 299.8 102.1Q298.9 102.8 298.5 102.8Q297.7 102.8 297.7 101.1Q297.7 99.8 298.2 98.2Q299.9 92.6 304.8 88.7Q309.6 84.9 315.9 84.9Q322.2 84.9 325.2 88.6Q328.2 92.3 329.1 100.1L332 121.6Q332.3 124.1 333.8 124.1Q335.5 124.1 337.9 120.9Q340.2 117.7 342.5 111.8Q339.5 109.2 338 105.8Q336.4 102.3 336.4 98.4Q336.4 95.4 337.2 92.9Q338.4 89 340.9 87Q343.4 85 346.5 85Q350.8 85 353.4 88.5Z" fill="currentColor" fill-rule="evenodd"/><circle cx="376" cy="57" r="22" fill="#E8743B"/><path d="M363.2 55.2A13.2 13.2 0 0 1 374.2 44.2" fill="none" stroke="#FFF6EA" stroke-width="4.4" stroke-linecap="round"/></symbol></svg>
+
+<p class="notice">Free swap if anything breaks in 30 days.</p>
 
 <header class="site-header">
   <div class="wrap bar">
     <div class="bar-start">
       <button class="icon-btn" id="menu-open" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
+      <a class="bar-link" href="#/shop">Shop all</a>
     </div>
-    <a class="wordmark" href="#/" aria-label="Bagsy home">
-      <svg viewBox="0 0 40 56" fill="none" stroke="#C9A27E" stroke-width="3" stroke-linecap="round" aria-hidden="true">
-        <circle cx="20" cy="9" r="6"/>
-        <path d="M20 15v8"/>
-        <rect x="8" y="23" width="24" height="26" rx="6" fill="#C9A27E" fill-opacity=".18"/>
-        <path d="M14 33h12"/>
-      </svg>
-      Bagsy
-    </a>
+    <a class="brand" href="#/" aria-label="Bagsy home"><svg class="logo" viewBox="0 0 402 210" aria-hidden="true"><use href="#logo"/></svg></a>
     <div class="bar-end">
+      <a class="bar-link" href="#/how-to-order">How to order</a>
       <a class="icon-btn" href="mailto:bagsybyox@gmail.com" aria-label="Email Bagsy">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m3.8 6.8 8.2 6.2 8.2-6.2"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m3.8 6.8 8.2 6.2 8.2-6.2"/></svg>
       </a>
     </div>
   </div>
@@ -376,21 +382,17 @@
 <dialog class="menu" id="menu" aria-label="Menu">
   <div class="menu-inner">
     <div class="menu-top">
-      <span class="wordmark" aria-hidden="true">Bagsy</span>
+      <span class="brand"><svg class="logo" viewBox="0 0 402 210" aria-hidden="true"><use href="#logo"/></svg></span>
       <button class="icon-btn" id="menu-close" type="button" aria-label="Close menu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
     </div>
     <nav aria-label="Shop">
-      <div class="menu-group">
-        <a class="menu-link" href="#/shop">Shop all <small id="menu-all-count"></small></a>
-        <ul id="menu-collections"></ul>
-      </div>
+      <ul class="menu-group" id="menu-lines"></ul>
       <div class="menu-group">
         <a class="menu-plain" href="#/promise">Our promise</a>
         <a class="menu-plain" href="#/how-to-order">How to order</a>
-        <a class="menu-plain" href="mailto:bagsybyox@gmail.com">Email us</a>
-        <p class="menu-mail">bagsybyox@gmail.com</p>
+        <a class="menu-plain" href="mailto:bagsybyox@gmail.com">Email bagsybyox@gmail.com</a>
       </div>
     </nav>
     <p class="menu-note">A BYOB term project at Altera Institute.</p>
@@ -402,7 +404,7 @@
     <div class="sheet-head">
       <div class="sheet-product" id="order-product"></div>
       <button class="icon-btn" id="order-close" type="button" aria-label="Close order form">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
     </div>
     <div class="sheet-body" id="order-body">
@@ -453,7 +455,7 @@
       </section>
 
       <section data-step="3" hidden>
-        <p class="draft-intro">Check it over, then send it with Gmail below. We'll reply to confirm the price and delivery.</p>
+        <p class="draft-intro">Check it over, then send it with Gmail below. We'll reply to confirm your order and delivery.</p>
         <div class="draft">
           <dl class="draft-meta">
             <div><dt>To</dt><dd>bagsybyox@gmail.com</dd></div>
@@ -478,73 +480,61 @@
 </dialog>
 
 <main id="home-view">
-  <section class="hero wrap">
-    <h1 class="hero-title">Little things that make your bag yours.</h1>
-    <p class="hero-sub">Bag pins and charms under &#8377;199, picked in Delhi and tested by us. Each one comes on a Bagsy card with a reason to wear it.</p>
-    <a class="hero-cta" href="#/shop">Shop all</a>
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <h1 class="hero-title">Little things that make your bag yours.</h1>
+        <p class="hero-sub">Pins and charms picked in Delhi and tested by us. Every one comes with a reason to wear it.</p>
+        <a class="btn" href="#/shop">Shop all pieces</a>
+      </div>
+      <div class="hero-bag" id="hero-bag"></div>
+    </div>
   </section>
 
-  <div class="strap">
-    <div class="strap-band" aria-hidden="true"></div>
-    <ul class="strap-pins" id="strap-pins" aria-label="Featured pieces"></ul>
-  </div>
-
-  <section class="promise wrap" id="promise" aria-labelledby="promise-title">
-    <h2 class="section-title" id="promise-title">Our promise</h2>
-    <p class="section-intro">Nobody wants to decorate their bag. Everybody wants their bag decorated. So every piece comes with a reason to wear it.</p>
-    <ul class="promises">
-      <li>
-        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 4H27v9.5L14.5 26 6 17.5 17.5 4Z"/><circle cx="22" cy="9" r="1.6"/></svg>
-        <h3>Never more than &#8377;199</h3>
-        <p>Every piece costs &#8377;79 to &#8377;199. A little above the flea market, well below the big brands.</p>
-      </li>
-      <li>
-        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="m11 16.5 3.5 3.5L21.5 13"/></svg>
-        <h3>Made to last</h3>
-        <p>We open and close every clasp 50 times and rub-test the colour. If it breaks within 30 days, we swap it for free.</p>
-      </li>
-      <li>
-        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="12" width="22" height="15" rx="2"/><path d="M4 12h24M16 12v15M16 12c-2-5-8-6-8-2.5S13 12 16 12Zm0 0c2-5 8-6 8-2.5S19 12 16 12Z"/></svg>
-        <h3>Comes with a reason</h3>
-        <p>Every piece is a fandom nod, a gift, or a tool, so it never looks like you tried too hard.</p>
-      </li>
+  <section class="facts" id="promise" aria-label="Our promise">
+    <ul class="wrap">
+      <li><strong>&#8377;79 to &#8377;199</strong><span>Nothing we sell costs more than that.</span></li>
+      <li><strong>Clasps tested 50 times</strong><span>Opened, closed, and rub-tested for colour.</span></li>
+      <li><strong>Free swap for 30 days</strong><span>If it breaks, we replace it.</span></li>
     </ul>
   </section>
 
-  <div class="shop wrap" id="shop">
-    <div id="collections"></div>
-    <noscript><p class="noscript">To browse, turn on JavaScript. To order, email <a href="mailto:bagsybyox@gmail.com">bagsybyox@gmail.com</a>.</p></noscript>
-  </div>
-
-  <section class="bcard wrap" aria-labelledby="bcard-title">
-    <div class="bcard-copy">
-      <h2 class="section-title" id="bcard-title">Every piece comes on a Bagsy card</h2>
-      <p>The front has a From and To tag, so anything you buy can turn into a gift. The back says what we'd tell you at the stall: the clasp and colour are tested, and if it breaks within 30 days, we swap it.</p>
-      <p>Halves come on a card that snaps in two. Keep one half and give the other away.</p>
+  <section class="shop wrap" id="shop" aria-labelledby="shop-title">
+    <div class="shop-head">
+      <h2 class="section-title" id="shop-title">Shop all</h2>
+      <p class="count" id="shop-count" role="status"></p>
+      <p class="shop-blurb" id="shop-blurb"></p>
     </div>
-    <div class="bcard-art" aria-hidden="true">
-      <div class="bc bc-front">
-        <span class="bc-logo">Bagsy</span>
-        <span class="pin bc-pin" style="--face:#E3C48F"></span>
-        <span class="bc-line">From</span>
-        <span class="bc-line">To</span>
-      </div>
-      <div class="bc bc-back">
-        <strong>Clasp tested.</strong>
-        <strong>Colour tested.</strong>
-        <span>Breaks in 30 days? Free swap.</span>
-        <small>Picked and tested by Bagsy</small>
+    <nav class="chips" id="chips" aria-label="Filter by line"></nav>
+    <ul class="grid" id="grid"></ul>
+    <p class="drawn" id="drawn">These are drawings. Photos of the real pieces are coming soon.</p>
+    <noscript><p class="noscript">To browse, turn on JavaScript. To order, email <a href="mailto:bagsybyox@gmail.com">bagsybyox@gmail.com</a>.</p></noscript>
+  </section>
+
+  <section class="reasons wrap" aria-labelledby="reasons-title">
+    <h2 class="section-title" id="reasons-title">Nobody wants to decorate their bag. Everybody wants their bag decorated.</h2>
+    <p class="reasons-intro">So pick a reason first.</p>
+    <ul class="reason-list" id="reasons"></ul>
+  </section>
+
+  <section class="pack" aria-labelledby="pack-title">
+    <div class="wrap pack-in">
+      <div class="snap" id="snap" aria-hidden="true"></div>
+      <div>
+        <h2 class="section-title" id="pack-title">Every piece comes on a Bagsy card</h2>
+        <p>The front has a From and To tag, so anything you buy can turn into a gift. The back tells you the clasp and colour are tested, and that we swap it if it breaks within 30 days.</p>
+        <p>Halves come on a card that snaps in two. Keep one half and give the other away.</p>
       </div>
     </div>
   </section>
 
   <section class="how wrap" id="how" aria-labelledby="how-title">
     <h2 class="section-title" id="how-title">How to order</h2>
-    <p class="how-intro">There's no checkout yet. Orders go through email, and we reply to each one ourselves.</p>
+    <p class="how-intro">You don't pay on this site. Orders come to us by email, and we reply to each one ourselves.</p>
     <ol class="steps">
-      <li class="step"><h3>Pick a piece</h3><p>Tap any piece to see what it comes with and how we test it.</p></li>
-      <li class="step"><h3>Add your details</h3><p>Tap Buy now and enter your name, then your address. We write the order email for you.</p></li>
-      <li class="step"><h3>Send it</h3><p>Send the email from Gmail or your email app. We reply to confirm your order and delivery before anything ships.</p></li>
+      <li class="step"><h3>Pick a piece</h3><p>Tap any piece to see what it comes with, then tap Buy now.</p></li>
+      <li class="step"><h3>Add your details</h3><p>Enter your name, then your address. We write the order email for you.</p></li>
+      <li class="step"><h3>Send it</h3><p>Send the email from Gmail or your email app. We confirm your order and delivery before anything ships.</p></li>
     </ol>
   </section>
 </main>
@@ -554,16 +544,19 @@
 <footer class="site-footer">
   <div class="wrap foot">
     <div class="foot-brand">
-      <a class="wordmark" href="#/">Bagsy</a>
+      <a class="brand" href="#/" aria-label="Bagsy home"><svg class="logo" viewBox="0 0 402 210" aria-hidden="true"><use href="#logo"/></svg></a>
       <p>Little things that make your bag yours.</p>
     </div>
     <div>
       <h2>Shop</h2>
-      <ul id="foot-collections"></ul>
+      <ul id="foot-lines"></ul>
     </div>
     <div>
       <h2>Contact</h2>
-      <a class="foot-mail" href="mailto:bagsybyox@gmail.com">bagsybyox@gmail.com</a>
+      <ul>
+        <li><a href="#/how-to-order">How to order</a></li>
+        <li><a class="foot-mail" href="mailto:bagsybyox@gmail.com">bagsybyox@gmail.com</a></li>
+      </ul>
     </div>
     <p class="foot-note">Bagsy is our BYOB term project at Altera Institute (PGP'27), by Aditya Nagarajan, Aaditya Kaushik, and Harshal Acharya.</p>
   </div>
@@ -571,32 +564,50 @@
 
 <script src="products.js"></script>
 <script src="order.js"></script>
+<script src="shop.js"></script>
+<script src="art.js"></script>
 <script>
 (function () {
   var EMAIL = "bagsybyox@gmail.com";
   var HOME_TITLE = document.title;
+  var Shop = window.BagsyShop;
+  var Art = window.BagsyArt;
+  var LOGO = document.querySelector(".brand").innerHTML;
   var products = Array.isArray(window.BAGSY_PRODUCTS) ? window.BAGSY_PRODUCTS : [];
-  var collectionInfo = Array.isArray(window.BAGSY_COLLECTIONS) ? window.BAGSY_COLLECTIONS : [];
+  var lineInfo = Array.isArray(window.BAGSY_COLLECTIONS) ? window.BAGSY_COLLECTIONS : [];
 
   var home = document.getElementById("home-view");
   var detail = document.getElementById("product-view");
   var menu = document.getElementById("menu");
   var menuOpen = document.getElementById("menu-open");
+  var chips = document.getElementById("chips");
 
   var homeScroll = 0;
   var lastId = null;
   var firstRoute = true;
+  var barWatcher = null;
 
-  var ICON_CHEVRON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg>';
-  var ICON_MAIL = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="m3 5.5 7 5.5 7-5.5"/></svg>';
+  var ICON_CHEVRON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg>';
+
+  /* The pieces worn by the bag at the top: where each sits (percent of the drawing) and how big it is. */
+  var ON_BAG = [
+    { id: "key-clip", x: 22.7, y: 14, w: 18 },
+    { id: "mini-can", x: 58.6, y: 17, w: 19.4 },
+    { id: "match-day", x: 10.6, y: 48, w: 18.4 },
+    { id: "spoiler-alert", x: 72.4, y: 53, w: 18.4 },
+    { id: "sun-and-moon", x: 31, y: 70, w: 38 }
+  ];
+  /* Colours behind each line in "pick a reason", and the piece that stands for it. */
+  var REASON = {
+    nods: { tint: "#F6E7D3", show: "final-boss" },
+    halves: { tint: "#EDDCC8", show: "chai-and-biscuit" },
+    undercover: { tint: "#E3CBB0", show: "sanitizer-holder" }
+  };
 
   function esc(value) {
     return String(value == null ? "" : value).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
-  }
-  function slug(text) {
-    return String(text).toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   }
   function plural(n) {
     return n + (n === 1 ? " piece" : " pieces");
@@ -607,53 +618,53 @@
   function priceText(p) {
     return hasPrice(p) ? "\u20B9" + p.price.toLocaleString("en-IN") : "Price soon";
   }
-  function typeLine(p) {
-    return [p.size, (p.type || "").toLowerCase()].filter(Boolean).join(" ");
+  function typeText(p) {
+    var type = p.type || "";
+    return type.charAt(0).toUpperCase() + type.slice(1).toLowerCase();
   }
   function productHref(p) {
     return "#/" + encodeURIComponent(p.id);
   }
-  function collectionHref(name) {
-    return "#/shop/" + slug(name);
+  function lineHref(name) {
+    return "#/shop/" + Shop.slug(name);
   }
-  /* Collections in page order: the list in products.js first, then any extra names found on products. */
-  function collections() {
-    var list = collectionInfo.map(function (c) { return { name: c.name, quote: c.quote || "", blurb: c.blurb || "" }; });
-    products.forEach(function (p) {
-      if (p.collection && !list.some(function (c) { return c.name === p.collection; })) {
-        list.push({ name: p.collection, blurb: "" });
-      }
-    });
-    return list
-      .map(function (c) {
-        c.items = products.filter(function (p) { return p.collection === c.name; });
-        return c;
-      })
-      .filter(function (c) { return c.items.length; });
+  function byId(id) {
+    return products.filter(function (p) { return p.id === id; })[0];
   }
 
-  /* Placeholder art until there are photos: a round pin, a rounded charm, or two pieces for a pair. */
-  function pinHTML(p, note, alt) {
-    if (p.shape === "pair" && !p.image) {
-      return '<span class="pin-pair">' +
-        '<span class="pin" style="--face:' + esc(p.face || "#D8CBBB") + '"></span>' +
-        '<span class="pin" style="--face:' + esc(p.face2 || p.face || "#D8CBBB") + '"></span>' +
-        "</span>";
-    }
-    var img = p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(alt || "") + '" loading="lazy">' : "";
-    var noteHTML = !p.image && note ? '<span class="pin-note">' + esc(note) + "</span>" : "";
-    var cls = "pin" + (p.shape === "charm" ? " is-charm" : "") + (p.image ? " has-img" : "");
-    return '<span class="' + cls + '" style="--face:' + esc(p.face || "#D8CBBB") + '">' + img + noteHTML + "</span>";
+  /* Lines in page order: the list in products.js first, then any extra names found on products. */
+  var lines = lineInfo.map(function (c) { return { name: c.name, quote: c.quote || "", blurb: c.blurb || "" }; });
+  products.forEach(function (p) {
+    if (p.collection && !lines.some(function (c) { return c.name === p.collection; })) lines.push({ name: p.collection, quote: "", blurb: "" });
+  });
+  lines = lines.filter(function (c) {
+    c.slug = Shop.slug(c.name);
+    c.items = Shop.filterProducts(products, c.slug);
+    return c.items.length;
+  });
+  var lineNames = lines.map(function (c) { return c.name; });
+
+  function drawing(markup) {
+    return '<svg viewBox="0 0 100 100" aria-hidden="true">' + markup + "</svg>";
+  }
+  /* The photo when there is one, otherwise the drawing. */
+  function artHTML(p, alt) {
+    if (p.image) return '<span class="art"><img src="' + esc(p.image) + '" alt="' + esc(alt || "") + '" loading="lazy"></span>';
+    var pieces = Art.pieces(p);
+    return '<span class="art' + (pieces.length > 1 ? " is-pair" : "") + '">' + pieces.map(drawing).join("") + "</span>";
+  }
+  function hangHTML(p, alt) {
+    return '<span class="hang' + (p.shape === "pair" ? " is-pair" : "") + '">' + artHTML(p, alt) + "</span>";
   }
 
   function cardHTML(p) {
     return (
       '<li class="card">' +
         '<a class="card-link" href="' + productHref(p) + '" data-id="' + esc(p.id) + '">' +
-          '<span class="card-media">' + pinHTML(p) + "</span>" +
+          hangHTML(p) +
           '<span class="card-name">' + esc(p.name) + "</span>" +
         "</a>" +
-        '<p class="card-type">' + esc(typeLine(p)) + "</p>" +
+        '<p class="card-type">' + esc(typeText(p)) + "</p>" +
         '<div class="card-row">' +
           '<span class="card-price">' + priceText(p) + "</span>" +
           '<button class="card-buy" type="button" data-buy="' + esc(p.id) + '" aria-label="Buy ' + esc(p.name) + '">Buy</button>' +
@@ -661,64 +672,84 @@
       "</li>"
     );
   }
+  function giftHTML() {
+    var pair = byId("lock-and-key");
+    if (!pair || !lines.some(function (c) { return c.slug === "halves"; })) return "";
+    return (
+      '<li><a class="gift" href="' + lineHref("Halves") + '">' + artHTML(pair) +
+        "<strong>Buying for a friend?</strong><p>Halves snap in two. Keep one, give one.</p><u>See Halves</u></a></li>"
+    );
+  }
 
-  function renderStrap() {
-    var tilt = [-8, 5, -3, 9, -6, 4];
-    var size = [78, 96, 70, 90, 74, 86];
-    document.getElementById("strap-pins").innerHTML = products.slice(0, 6).map(function (p, i) {
+  function renderBag() {
+    document.getElementById("hero-bag").innerHTML = Art.bag() + ON_BAG.map(function (spot, i) {
+      var p = byId(spot.id);
+      if (!p) return "";
       return (
-        '<li style="--r:' + tilt[i] + "deg;--px:" + size[i] + ";--d:" + (120 + i * 70) + 'ms">' +
-          '<a href="' + productHref(p) + '" data-id="' + esc(p.id) + '" aria-label="View ' + esc(p.name) + '">' + pinHTML(p) + "</a>" +
-        "</li>"
+        '<a class="on-bag" href="' + productHref(p) + '" data-id="' + esc(p.id) + '" aria-label="' + esc(p.name + ", " + priceText(p)) + '"' +
+        ' style="--x:' + spot.x + "%;--y:" + spot.y + "%;--w:" + spot.w + "%;--d:" + (150 + i * 80) + 'ms">' +
+        artHTML(p) + '<span class="tag">' + priceText(p) + "</span></a>"
       );
     }).join("");
   }
 
-  function renderCollections() {
-    var box = document.getElementById("collections");
-    var list = collections();
-    if (!list.length) {
-      box.innerHTML = '<p class="empty">New pieces are on the way. Email <a href="mailto:' + EMAIL + '">' + EMAIL + "</a> to hear when they land.</p>";
-      return;
-    }
-    box.innerHTML = list.map(function (c) {
-      var id = "c-" + slug(c.name);
+  function renderChips() {
+    chips.innerHTML =
+      '<a class="chip is-all" href="#/shop" data-filter="">All</a>' +
+      lines.map(function (c) {
+        return '<a class="chip" href="' + lineHref(c.name) + '" data-filter="' + c.slug + '">' + drawing(Art.pieces(c.items[0])[0]) + esc(c.name) + "</a>";
+      }).join("");
+  }
+
+  function renderShop(filter) {
+    var line = lines.filter(function (c) { return c.slug === filter; })[0];
+    var list = Shop.filterProducts(products, filter);
+    document.getElementById("shop-title").textContent = line ? line.name : "Shop all";
+    document.getElementById("shop-count").textContent = plural(list.length);
+    document.getElementById("shop-blurb").textContent = line ? line.blurb : "";
+    document.getElementById("grid").innerHTML = list.length
+      ? list.map(cardHTML).join("") + (line ? "" : giftHTML())
+      : '<li class="empty">New pieces are on the way. Email <a href="mailto:' + EMAIL + '">' + EMAIL + "</a> to hear when they land.</li>";
+    document.getElementById("drawn").hidden = list.every(function (p) { return p.image; });
+    chips.querySelectorAll(".chip").forEach(function (chip) {
+      var on = chip.getAttribute("data-filter") === (filter || "");
+      if (on) chip.setAttribute("aria-current", "true");
+      else chip.removeAttribute("aria-current");
+    });
+  }
+
+  function renderReasons() {
+    document.getElementById("reasons").innerHTML = lines.map(function (c) {
+      var look = REASON[c.slug] || { tint: "#F6E7D3" };
       return (
-        '<section class="collection" id="' + id + '" aria-labelledby="' + id + '-title">' +
-          '<div class="collection-head">' +
-            "<div>" +
-              '<h2 class="section-title" id="' + id + '-title">' + esc(c.name) + "</h2>" +
-              (c.quote ? '<p class="collection-quote">\u201C' + esc(c.quote) + "\u201D</p>" : "") +
-              (c.blurb ? '<p class="collection-blurb">' + esc(c.blurb) + "</p>" : "") +
-            "</div>" +
-            '<p class="count">' + plural(c.items.length) + "</p>" +
-          "</div>" +
-          '<ul class="grid">' + c.items.map(cardHTML).join("") + "</ul>" +
-        "</section>"
+        '<li><a class="reason" style="--tint:' + look.tint + '" href="' + lineHref(c.name) + '">' + artHTML(byId(look.show) || c.items[0]) +
+          "<div><h3>" + esc(c.name) + "</h3><p>" + esc(c.blurb) + "</p><u>See " + plural(c.items.length) + "</u></div></a></li>"
       );
+    }).join("");
+  }
+
+  function renderSnap() {
+    var pair = byId("sun-and-moon");
+    var pieces = pair ? Art.pieces(pair) : Art.pieces({ id: "", shape: "pair" });
+    document.getElementById("snap").innerHTML = ["For you", "To give"].map(function (label, i) {
+      return '<div class="snap-half"><b>' + LOGO + '</b><span class="art">' + drawing(pieces[i]) + "</span><em>" + label + "</em><i>From</i><i>To</i></div>";
     }).join("");
   }
 
   function renderNav() {
-    var list = collections();
-    document.getElementById("menu-all-count").textContent = plural(products.length);
-    document.getElementById("menu-collections").innerHTML = list.map(function (c) {
-      return '<li><a class="menu-link" href="' + collectionHref(c.name) + '">' + esc(c.name) + " <small>" + plural(c.items.length) + "</small></a></li>";
+    document.getElementById("menu-lines").innerHTML =
+      '<li><a class="menu-link" href="#/shop">' + drawing(Art.pieces(products[0] || {})[0]) + "Shop all <small>" + products.length + "</small></a></li>" +
+      lines.map(function (c) {
+        var show = byId((REASON[c.slug] || {}).show) || c.items[0];
+        return '<li><a class="menu-link" href="' + lineHref(c.name) + '">' + drawing(Art.pieces(show)[0]) + esc(c.name) + " <small>" + c.items.length + "</small></a></li>";
+      }).join("");
+    document.getElementById("foot-lines").innerHTML = lines.map(function (c) {
+      return '<li><a href="' + lineHref(c.name) + '">' + esc(c.name) + "</a></li>";
     }).join("");
-    document.getElementById("foot-collections").innerHTML = list.map(function (c) {
-      return '<li><a href="' + collectionHref(c.name) + '">' + esc(c.name) + "</a></li>";
-    }).join("");
-  }
-
-  function moreLike(p) {
-    var same = products.filter(function (x) { return x.id !== p.id && x.collection === p.collection; });
-    var rest = products.filter(function (x) { return x.id !== p.id && x.collection !== p.collection; });
-    return same.concat(rest).slice(0, 4);
   }
 
   function renderDetail(p) {
     var specs = [
-      ["Line", p.collection],
       ["Comes as", p.comesAs],
       ["Clasp", "Opened and closed 50 times before we stock it"],
       ["Colour", "Rub-tested so it stays on"],
@@ -727,31 +758,61 @@
       .filter(function (row) { return row[1]; })
       .map(function (row) { return "<div><dt>" + esc(row[0]) + "</dt><dd>" + esc(row[1]) + "</dd></div>"; })
       .join("");
-    var more = moreLike(p);
+    var more = Shop.related(p, products, 4);
     detail.innerHTML =
       '<div class="wrap">' +
         '<nav class="crumbs" aria-label="Breadcrumb">' +
           '<a href="#/shop">Shop all</a>' + ICON_CHEVRON +
-          (p.collection ? '<a href="' + collectionHref(p.collection) + '">' + esc(p.collection) + "</a>" + ICON_CHEVRON : "") +
+          (p.collection ? '<a href="' + lineHref(p.collection) + '">' + esc(p.collection) + "</a>" + ICON_CHEVRON : "") +
           '<span aria-current="page">' + esc(p.name) + "</span>" +
         "</nav>" +
         '<article class="detail">' +
-          '<div class="detail-media">' + pinHTML(p, "Photo coming soon", p.name) + "</div>" +
+          "<div>" +
+            '<div class="stage">' + hangHTML(p, p.name) +
+              '<div class="stage-bag" hidden>' + Art.bag("0 -40 700 700") + '<div class="worn worn-' + esc(p.shape || "pin") + '">' + artHTML(p, p.name + " on a bag") + "</div></div>" +
+            "</div>" +
+            '<div class="views" role="group" aria-label="Choose a view">' +
+              '<button class="view" type="button" data-view="card" aria-pressed="true">On its card</button>' +
+              '<button class="view" type="button" data-view="bag" aria-pressed="false">On a bag</button>' +
+            "</div>" +
+            (p.image ? "" : '<p class="stage-note">This is a drawing, not to scale. A photo is coming soon.</p>') +
+          "</div>" +
           '<div class="detail-info">' +
             '<h1 class="detail-title" id="detail-title" tabindex="-1">' + esc(p.name) + "</h1>" +
-            '<p class="detail-type">' + esc(typeLine(p)) + "</p>" +
-            '<p class="detail-price' + (hasPrice(p) ? "" : " is-soon") + '">' + (hasPrice(p) ? priceText(p) + (p.shape === "pair" ? " for the pair" : "") : "Price coming soon") + "</p>" +
+            '<p class="detail-type">' + esc(typeText(p)) + (p.collection ? " from " + esc(p.collection) : "") + "</p>" +
+            '<p class="detail-price">' + (hasPrice(p) ? priceText(p) + (p.shape === "pair" ? " <small>for the pair</small>" : "") : "Price coming soon") + "</p>" +
             (p.blurb ? '<p class="detail-blurb">' + esc(p.blurb) + "</p>" : "") +
-            '<button class="btn-buy" type="button" data-buy="' + esc(p.id) + '">' + ICON_MAIL + "Buy now</button>" +
-            '<p class="buy-note">Add your name and address, and we write the order email for you to send to ' + EMAIL + ".</p>" +
-            (specs ? '<dl class="specs">' + specs + "</dl>" : "") +
+            '<button class="btn btn-buy" type="button" data-buy="' + esc(p.id) + '">Buy now</button>' +
+            '<p class="buy-note">You don\'t pay here. Add your name and address, send us the order email, and we reply to confirm delivery.</p>' +
+            '<dl class="specs">' + specs + "</dl>" +
           "</div>" +
         "</article>" +
         (more.length
-          ? '<section class="more" aria-labelledby="more-title"><h2 class="section-title" id="more-title">More from Bagsy</h2><ul class="grid">' + more.map(cardHTML).join("") + "</ul></section>"
+          ? '<section class="more" aria-labelledby="more-title"><h2 class="section-title" id="more-title">More to pin on</h2><ul class="grid">' + more.map(cardHTML).join("") + "</ul></section>"
           : "") +
-      "</div>";
+      "</div>" +
+      '<div class="buybar" hidden><span><strong>' + priceText(p) + "</strong>" + esc(p.name) + '</span><button class="btn" type="button" data-buy="' + esc(p.id) + '">Buy now</button></div>';
+
+    /* On phones, keep Buy now in reach once the main button scrolls away. */
+    if (barWatcher) barWatcher.disconnect();
+    if (!window.IntersectionObserver) return;
+    var bar = detail.querySelector(".buybar");
+    barWatcher = new IntersectionObserver(function (entries) {
+      bar.hidden = entries[0].isIntersecting;
+    });
+    barWatcher.observe(detail.querySelector(".btn-buy"));
   }
+
+  detail.addEventListener("click", function (event) {
+    var button = event.target.closest("[data-view]");
+    if (!button) return;
+    var onBag = button.getAttribute("data-view") === "bag";
+    detail.querySelector(".stage-bag").hidden = !onBag;
+    detail.querySelector(".stage .hang").hidden = onBag;
+    detail.querySelectorAll("[data-view]").forEach(function (b) {
+      b.setAttribute("aria-pressed", b === button ? "true" : "false");
+    });
+  });
 
   function enter(el) {
     el.classList.remove("view-enter");
@@ -759,26 +820,14 @@
     el.classList.add("view-enter");
   }
 
-  /* Links:
-     #/                home
-     #/shop            home, scrolled to the shop
-     #/shop/<name>     home, scrolled to one collection
-     #/how-to-order    home, scrolled to the steps
-     #/<product id>    product page */
-  function parse(hash) {
-    var path = hash.replace(/^#\/?/, "");
-    if (!path) return { view: "home" };
-    if (path === "shop") return { view: "home", target: "shop" };
-    if (path.indexOf("shop/") === 0) return { view: "home", target: "c-" + path.slice(5) };
-    if (path === "how-to-order") return { view: "home", target: "how" };
-    if (path === "promise") return { view: "home", target: "promise" };
-    var id = decodeURIComponent(path);
-    var p = products.filter(function (x) { return x.id === id; })[0];
-    return p ? { view: "product", product: p } : { view: "home" };
+  /* Picking a filter while the filters are on screen should not move the page. */
+  function chipsInView() {
+    var r = chips.getBoundingClientRect();
+    return r.top > 60 && r.bottom < window.innerHeight * .8;
   }
 
   function route() {
-    var r = parse(location.hash);
+    var r = Shop.parseRoute(location.hash, products, lineNames);
 
     if (r.view === "product") {
       var p = r.product;
@@ -799,18 +848,28 @@
       home.hidden = false;
       document.title = HOME_TITLE;
       if (fromDetail) enter(home);
+      var stay = !fromDetail && !firstRoute && r.target === "shop" && chipsInView();
+      renderShop(r.filter);
       var target = r.target && document.getElementById(r.target);
-      if (target) {
-        target.scrollIntoView({ block: "start" });
-      } else if (fromDetail) {
+      if (stay) {
+        /* Leave the page where it is. */
+      } else if (fromDetail && (!target || r.target === "shop") && lastRouteWasHere(r)) {
         window.scrollTo(0, homeScroll);
         var link = lastId && home.querySelector('.card-link[data-id="' + (window.CSS && CSS.escape ? CSS.escape(lastId) : lastId) + '"]');
         if (link) link.focus({ preventScroll: true });
+      } else if (target) {
+        target.scrollIntoView({ block: "start" });
       } else if (!firstRoute) {
         window.scrollTo(0, 0);
       }
+      lastHome = location.hash;
     }
     firstRoute = false;
+  }
+  /* Coming back from a product to the page you left puts you where you were. */
+  var lastHome = null;
+  function lastRouteWasHere() {
+    return lastHome === location.hash;
   }
 
   /* Menu */
@@ -893,8 +952,8 @@
   function renderOrderProduct() {
     var p = order.product;
     document.getElementById("order-product").innerHTML =
-      pinHTML(p) +
-      "<div><strong>" + esc(p.name) + "</strong><span>" + esc(typeLine(p)) + ", " + (hasPrice(p) ? priceText(p) : "price soon") + "</span></div>";
+      artHTML(p) +
+      "<div><strong>" + esc(p.name) + "</strong><span class=\"line\">" + esc(typeText(p)) + ", " + (hasPrice(p) ? priceText(p) : "price soon") + "</span></div>";
     document.getElementById("f-qty").textContent = order.qty;
   }
 
@@ -1007,7 +1066,7 @@
     else fallback();
   });
 
-  /* Every Buy and Buy now button opens the order sheet for its pin. */
+  /* Every Buy and Buy now button opens the order sheet for its piece. */
   document.addEventListener("click", function (event) {
     var button = event.target.closest("[data-buy]");
     if (!button) return;
@@ -1016,8 +1075,10 @@
     if (p) openOrder(p);
   });
 
-  renderStrap();
-  renderCollections();
+  renderBag();
+  renderChips();
+  renderReasons();
+  renderSnap();
   renderNav();
   window.addEventListener("hashchange", route);
   route();
