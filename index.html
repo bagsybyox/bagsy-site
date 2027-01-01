@@ -258,7 +258,9 @@
   .foot li a, .foot-mail { display: inline-flex; align-items: center; min-height: 40px; color: #D8CBBB; }
   .foot li a:hover, .foot-mail:hover { color: var(--white); text-decoration: underline; text-underline-offset: 5px; }
   .foot-mail { overflow-wrap: anywhere; }
-  .foot-note { grid-column: 1 / -1; padding-top: 20px; border-top: 1px dashed rgba(201, 162, 126, .4); color: #D8CBBB; font-size: .9375rem; }
+  .foot-note { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 32px; padding-top: 20px; border-top: 1px dashed rgba(201, 162, 126, .4); color: #D8CBBB; font-size: .9375rem; }
+  .foot-note a { display: inline-block; padding-block: 8px; color: var(--cream); font-weight: 650; text-decoration: underline; text-decoration-color: var(--caramel); text-underline-offset: 5px; }
+  .foot-note a:hover { color: var(--white); text-decoration-thickness: 2px; }
 
   .view-enter { animation: fade-in .24s ease-out; }
 
@@ -558,7 +560,10 @@
         <li><a class="foot-mail" href="mailto:bagsybyox@gmail.com">bagsybyox@gmail.com</a></li>
       </ul>
     </div>
-    <p class="foot-note">Bagsy is our BYOB term project at Altera Institute (PGP'27), by Aditya Nagarajan, Aaditya Kaushik, and Harshal Acharya.</p>
+    <div class="foot-note">
+      <p>Bagsy is our BYOB term project at Altera Institute (PGP'27), by Aditya Nagarajan, Aaditya Kaushik, and Harshal Acharya.</p>
+      <p>Created by <a href="https://acathyiel.github.io/" target="_blank" rel="noopener">acathyiel</a></p>
+    </div>
   </div>
 </footer>
 

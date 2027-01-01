@@ -81,3 +81,12 @@ test("the header, menu, and footer all use the one bag logo", () => {
   assert.equal(links.length, 2);
   links.forEach((m) => assert.match(m[2], /aria-label="Bagsy home"/));
 });
+
+test("the footer credits acathyiel with a link to the portfolio", () => {
+  const footer = html.match(/<footer[\s\S]*?<\/footer>/)[0];
+  const credit = footer.match(/Created by <a ([^>]*)>acathyiel<\/a>/);
+  assert.ok(credit, "credit line is missing from the footer");
+  assert.match(credit[1], /href="https:\/\/acathyiel\.github\.io\/"/);
+  assert.match(credit[1], /target="_blank"/, "the shop should stay open behind the portfolio");
+  assert.match(credit[1], /rel="noopener"/);
+});
